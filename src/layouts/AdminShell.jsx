@@ -26,7 +26,6 @@ export default function AdminShell() {
     <AppShell
       title="Admin"
       roleLabel="Administration"
-      brandName="IBDP Console"
       links={LINKS}
       className="erp-admin"
       notificationsPath={null}

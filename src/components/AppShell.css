@@ -339,6 +339,56 @@
   min-width: 0;
 }
 
+.erp-header-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+  padding-right: 0.75rem;
+  border-right: 1px solid var(--erp-header-border);
+}
+
+.erp-shell .erp-header-brand .erp-brand-mark {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+}
+
+.erp-header-brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.erp-header-brand-text strong {
+  font-size: var(--erp-font-base);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--erp-text-primary);
+  white-space: nowrap;
+}
+
+.erp-header-brand-text span {
+  font-size: var(--erp-font-xs);
+  font-weight: 600;
+  color: var(--erp-text-muted);
+  white-space: nowrap;
+}
+
+/* Desktop with the full sidebar open: the sidebar already shows the brand. */
+@media (min-width: 1025px) {
+  .erp-shell:not(.sidebar-collapsed) .erp-header-brand {
+    display: none;
+  }
+}
+
+/* Small phones: keep the name, drop the icon to save room. */
+@media (max-width: 420px) {
+  .erp-header-brand .erp-brand-mark {
+    display: none;
+  }
+}
+
 .erp-topbar-title,
 .erp-header-bar h1 {
   margin: 0;

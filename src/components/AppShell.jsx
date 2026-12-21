@@ -424,7 +424,8 @@ export default function AppShell({
   dense = false,
   phoneNav,
   moreGroups,
-  brandName = 'IBDP Tutoring',
+  brandName = 'Simplified Learning',
+  brandTagline = 'Scholaris',
   roleLabel,
   className = '',
   notificationsPath,
@@ -544,7 +545,7 @@ export default function AppShell({
             </span>
             <div className="erp-brand-text">
               <strong>{brandName}</strong>
-              <p>{role}</p>
+              <p>{brandTagline}</p>
             </div>
             <button
               type="button"
@@ -601,6 +602,16 @@ export default function AppShell({
             >
               <Icon name="menu" size={20} />
             </button>
+            {/* Brand in the header: shown wherever the sidebar brand is not visible. */}
+            <div className="erp-header-brand">
+              <span className="erp-brand-mark erp-brand-mark-sm" aria-hidden="true">
+                <Icon name="graduation-cap" size={16} strokeWidth={2} />
+              </span>
+              <span className="erp-header-brand-text">
+                <strong>{brandName}</strong>
+                <span>{brandTagline}</span>
+              </span>
+            </div>
             <h1 className="erp-topbar-title">{activeLabel}</h1>
           </div>
           <div className="erp-header-actions">

@@ -67,10 +67,26 @@
 }
 
 .login-wordmark {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
   font-weight: 600;
   font-size: var(--erp-font-md);
   letter-spacing: -0.01em;
   color: #ffffff;
+}
+
+.login-mobile-brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.login-wordmark-tagline {
+  font-size: var(--erp-font-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  opacity: 0.75;
 }
 
 .login-hero-body {

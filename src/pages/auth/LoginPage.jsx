@@ -246,12 +246,15 @@ export default function LoginPage() {
 
   return (
     <div className="login-page">
-      <aside className="login-hero" aria-label="About IBDP Tutoring">
+      <aside className="login-hero" aria-label="About Simplified Learning">
         <div className="login-hero-top">
           <span className="login-logo" aria-hidden="true">
             <Icon name="graduation-cap" size={20} strokeWidth={2} />
           </span>
-          <span className="login-wordmark">IBDP Tutoring</span>
+          <span className="login-wordmark">
+            Simplified Learning
+            <span className="login-wordmark-tagline">Scholaris</span>
+          </span>
         </div>
         <div className="login-hero-body">
           <p className="eyebrow">IB Diploma Programme</p>
@@ -276,7 +279,10 @@ export default function LoginPage() {
             <span className="login-logo login-logo-sm" aria-hidden="true">
               <Icon name="graduation-cap" size={16} strokeWidth={2} />
             </span>
-            IBDP Tutoring
+            <span className="login-mobile-brand-text">
+              Simplified Learning
+              <span className="login-wordmark-tagline">Scholaris</span>
+            </span>
           </span>
           <ErpThemePicker />
         </div>
