@@ -1,0 +1,8 @@
+/* Overview dashboard: chart + queue styles live in admin.css (adm-*). */
+.analytics-page .erp-hero-actions {
+  align-items: center;
+}
+
+.analytics-page > .erp-tabs {
+  margin-bottom: 0;
+}

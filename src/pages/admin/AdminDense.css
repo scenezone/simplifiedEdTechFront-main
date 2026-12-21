@@ -1,0 +1,43 @@
+/**
+ * Density modifiers.
+ * `.erp-dense` (passed by every layout) keeps the comfortable 14px system —
+ * it only tightens vertical rhythm slightly. `.erp-admin` (admin console)
+ * additionally uses compact 13px tables and a wider content area.
+ */
+
+.erp-dense .page {
+  gap: 1.25rem;
+}
+
+/* Admin console: compact data, wider canvas */
+.erp-admin {
+  --erp-content-max: 1440px;
+}
+
+.erp-admin .erp-data-table,
+.erp-admin .table {
+  font-size: var(--erp-font-sm);
+}
+
+.erp-admin .erp-data-table th,
+.erp-admin .table th {
+  height: 36px;
+  padding: 0 0.75rem;
+}
+
+.erp-admin .erp-data-table td,
+.erp-admin .table td {
+  height: 40px;
+  padding: 0.5rem 0.75rem;
+}
+
+.erp-admin .erp-table-scroll {
+  max-height: calc(100vh - 15rem);
+}
+
+@media (max-width: 900px) {
+  .erp-admin .erp-data-table,
+  .erp-admin .table {
+    font-size: var(--erp-font-base);
+  }
+}
