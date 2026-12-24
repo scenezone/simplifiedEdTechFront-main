@@ -11,6 +11,8 @@ import { notificationPath } from '../utils/notificationRoute';
 import { ErpSelect, ErpThemeToggle } from './erp';
 import { Icon } from './Icon';
 import CurrencyChip from './CurrencyChip';
+import BusinessFooter from './BusinessFooter';
+import { BUSINESS } from '../config/business';
 import './AppShell.css';
 
 const ONBOARD_KEY = 'ibdp_onboard_dismissed';
@@ -424,8 +426,8 @@ export default function AppShell({
   dense = false,
   phoneNav,
   moreGroups,
-  brandName = 'Simplified Learning',
-  brandTagline = 'Scholaris',
+  brandName = BUSINESS.legalName,
+  brandTagline = BUSINESS.brandName,
   roleLabel,
   className = '',
   notificationsPath,
@@ -540,8 +542,8 @@ export default function AppShell({
           aria-label={`${title} navigation`}
         >
           <div className="erp-brand-block">
-            <span className="erp-brand-mark" aria-hidden="true">
-              <Icon name="graduation-cap" size={18} strokeWidth={2} />
+            <span className="erp-brand-mark erp-brand-mark-logo" aria-hidden="true">
+              <img src={BUSINESS.logoUrl} alt="" />
             </span>
             <div className="erp-brand-text">
               <strong>{brandName}</strong>
@@ -604,8 +606,8 @@ export default function AppShell({
             </button>
             {/* Brand in the header: shown wherever the sidebar brand is not visible. */}
             <div className="erp-header-brand">
-              <span className="erp-brand-mark erp-brand-mark-sm" aria-hidden="true">
-                <Icon name="graduation-cap" size={16} strokeWidth={2} />
+              <span className="erp-brand-mark erp-brand-mark-sm erp-brand-mark-logo" aria-hidden="true">
+                <img src={BUSINESS.logoUrl} alt="" />
               </span>
               <span className="erp-header-brand-text">
                 <strong>{brandName}</strong>
@@ -658,6 +660,7 @@ export default function AppShell({
             </div>
           )}
           <Outlet />
+          <BusinessFooter />
         </main>
       </div>
 

@@ -56,6 +56,19 @@
   background: #6366f1;
 }
 
+/* Logo image inside the brand tile (sidebar + header). */
+.erp-brand-mark.erp-brand-mark-logo {
+  overflow: hidden;
+  background: #0b0b1e;
+}
+
+.erp-brand-mark-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
 .erp-brand-mark-sm {
   width: 28px;
   height: 28px;

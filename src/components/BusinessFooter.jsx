@@ -1,0 +1,55 @@
+import { BUSINESS, digitsOnly } from '../config/business';
+import './BusinessFooter.css';
+
+/** Registered business details (GST name, GSTIN, address, contact) shown at the bottom of every page. */
+export default function BusinessFooter({ className = '' }) {
+  const b = BUSINESS;
+  return (
+    <footer className={`biz-footer${className ? ` ${className}` : ''}`}>
+      <div className="biz-footer-brand">
+        <img className="biz-footer-logo" src={b.logoUrl} alt="" width="28" height="28" />
+        <div>
+          <strong className="biz-footer-name">{b.legalName}</strong>
+          <span className="biz-footer-tagline">{b.brandName}</span>
+        </div>
+      </div>
+
+      <dl className="biz-footer-details">
+        <div>
+          <dt>GSTIN</dt>
+          <dd>{b.gstin}</dd>
+        </div>
+        {b.address ? (
+          <div className="biz-footer-wide">
+            <dt>Address</dt>
+            <dd>{b.address}</dd>
+          </div>
+        ) : null}
+        <div>
+          <dt>Phone</dt>
+          <dd>
+            <a href={`tel:+${digitsOnly(b.phone)}`}>{b.phone}</a>
+          </dd>
+        </div>
+        <div>
+          <dt>WhatsApp</dt>
+          <dd>
+            <a href={`https://wa.me/${digitsOnly(b.whatsapp)}`} target="_blank" rel="noopener noreferrer">
+              {b.whatsapp}
+            </a>
+          </dd>
+        </div>
+        <div>
+          <dt>Email</dt>
+          <dd>
+            <a href={`mailto:${b.email}`}>{b.email}</a>
+          </dd>
+        </div>
+      </dl>
+
+      <p className="biz-footer-copy">
+        © {new Date().getFullYear()} {b.legalName}. All rights reserved.
+      </p>
+    </footer>
+  );
+}

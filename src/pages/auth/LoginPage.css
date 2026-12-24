@@ -66,6 +66,18 @@
   color: #ffffff;
 }
 
+.login-logo.login-logo-img {
+  overflow: hidden;
+  background: #0b0b1e;
+}
+
+.login-logo-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
 .login-wordmark {
   display: flex;
   flex-direction: column;

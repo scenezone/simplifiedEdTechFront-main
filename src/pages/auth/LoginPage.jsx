@@ -5,6 +5,8 @@ import { ErpButton, ErpThemePicker } from '../../components/erp';
 import { Icon } from '../../components/Icon';
 import { errorMessage } from '../../utils/errors';
 import { getAuthConfig } from '../../api';
+import BusinessFooter from '../../components/BusinessFooter';
+import { BUSINESS } from '../../config/business';
 import './LoginPage.css';
 
 const ROLES = [
@@ -248,12 +250,12 @@ export default function LoginPage() {
     <div className="login-page">
       <aside className="login-hero" aria-label="About Simplified Learning">
         <div className="login-hero-top">
-          <span className="login-logo" aria-hidden="true">
-            <Icon name="graduation-cap" size={20} strokeWidth={2} />
+          <span className="login-logo login-logo-img" aria-hidden="true">
+            <img src={BUSINESS.logoUrl} alt="" />
           </span>
           <span className="login-wordmark">
-            Simplified Learning
-            <span className="login-wordmark-tagline">Scholaris</span>
+            {BUSINESS.legalName}
+            <span className="login-wordmark-tagline">{BUSINESS.brandName}</span>
           </span>
         </div>
         <div className="login-hero-body">
@@ -276,12 +278,12 @@ export default function LoginPage() {
       <main className="login-main">
         <div className="login-main-top">
           <span className="login-mobile-brand">
-            <span className="login-logo login-logo-sm" aria-hidden="true">
-              <Icon name="graduation-cap" size={16} strokeWidth={2} />
+            <span className="login-logo login-logo-sm login-logo-img" aria-hidden="true">
+              <img src={BUSINESS.logoUrl} alt="" />
             </span>
             <span className="login-mobile-brand-text">
-              Simplified Learning
-              <span className="login-wordmark-tagline">Scholaris</span>
+              {BUSINESS.legalName}
+              <span className="login-wordmark-tagline">{BUSINESS.brandName}</span>
             </span>
           </span>
           <ErpThemePicker />
@@ -512,6 +514,7 @@ export default function LoginPage() {
               : ''}
           </div>
         </div>
+        <BusinessFooter className="biz-footer-login" />
       </main>
     </div>
   );
