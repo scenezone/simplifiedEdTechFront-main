@@ -163,6 +163,66 @@ function PasswordInput({ id, value, onChange, autoComplete, placeholder, describ
   );
 }
 
+const COMMON_PASSWORDS = new Set([
+  'password', 'password1', 'password123', '12345678', '123456789', '1234567890', '87654321', 'qwerty123',
+  'qwertyuiop', 'iloveyou', 'abc12345', 'abcd1234', 'admin123', 'welcome1', 'welcome123', 'letmein1',
+  'scholaris', 'scholaris123', 'simplified', '11111111', '00000000', 'india123', 'asdfghjkl',
+]);
+
+/** Rough guide only (the server just needs 8+ characters): 1 weak, 2 moderate, 3 strong. */
+function passwordStrength(pw, { phone = '', name = '' } = {}) {
+  if (!pw) return null;
+  const lower = pw.toLowerCase();
+  const kinds = [/[a-z]/, /[A-Z]/, /\d/, /[^A-Za-z0-9]/].filter((re) => re.test(pw)).length;
+  const digits = String(phone).replace(/\D/g, '').slice(-10);
+  const firstName = String(name).trim().split(/\s+/)[0]?.toLowerCase() || '';
+  const sequence = '01234567890abcdefghijklmnopqrstuvwxyzqwertyuiopasdfghjkl';
+  const guessable =
+    COMMON_PASSWORDS.has(lower) ||
+    /^(.)\1+$/.test(pw) ||
+    (lower.length >= 6 && sequence.includes(lower)) ||
+    (digits.length >= 6 && pw.includes(digits.slice(-6))) ||
+    (firstName.length >= 3 && lower.includes(firstName));
+
+  if (pw.length < 8) return { level: 1, label: 'Weak', tip: 'Use at least 8 characters.' };
+  if (guessable) return { level: 1, label: 'Weak', tip: 'Easy to guess. Avoid common words, your name or phone number.' };
+  if (kinds === 1 && pw.length < 14) return { level: 1, label: 'Weak', tip: 'Mix letters with numbers or symbols.' };
+  if ((pw.length >= 12 && kinds >= 3) || (pw.length >= 10 && kinds === 4) || pw.length >= 16) {
+    return { level: 3, label: 'Strong', tip: 'Great, this is a strong password.' };
+  }
+  const missing = [];
+  if (!/[A-Z]/.test(pw)) missing.push('a capital letter');
+  if (!/\d/.test(pw)) missing.push('a number');
+  if (!/[^A-Za-z0-9]/.test(pw)) missing.push('a symbol (like @ or #)');
+  const tip = missing.length
+    ? `Add ${missing.slice(0, 2).join(' and ')}${pw.length < 12 ? ', or make it 12+ characters' : ''}.`
+    : 'Make it 12 or more characters to be strong.';
+  return { level: 2, label: 'Moderate', tip };
+}
+
+function PasswordStrength({ id, password, phone, name }) {
+  const s = passwordStrength(password, { phone, name });
+  if (!s) {
+    return (
+      <small id={id} className="erp-field-help">
+        At least 8 characters. Don’t reuse a password from another site.
+      </small>
+    );
+  }
+  return (
+    <div id={id} className={`pw-strength pw-strength-${s.level}`} aria-live="polite">
+      <div className="pw-strength-bar" aria-hidden="true">
+        <span />
+        <span />
+        <span />
+      </div>
+      <small className="pw-strength-text">
+        <strong>{s.label}</strong> · {s.tip}
+      </small>
+    </div>
+  );
+}
+
 function PhoneField({ ids, phone, setPhone, phoneError, onBlur }) {
   return (
     <div className="field">
@@ -393,9 +453,12 @@ export default function LoginPage() {
           placeholder="At least 8 characters"
           describedBy={`${ids}-pw-help`}
         />
-        <small id={`${ids}-pw-help`} className="erp-field-help">
-          At least 8 characters. Don’t reuse a password from another site.
-        </small>
+        <PasswordStrength
+          id={`${ids}-pw-help`}
+          password={password}
+          phone={phone}
+          name={mode === 'signup' ? name : ''}
+        />
       </div>
       <div className="field">
         <label className="erp-label" htmlFor={`${ids}-confirm`}>

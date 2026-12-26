@@ -325,6 +325,52 @@
 }
 
 /* "Sign in with OTP instead" / "Already have an account?" under a form */
+/* Password strength: 3 segments + label (weak / moderate / strong). */
+.pw-strength {
+  --pw-color: var(--erp-danger-solid);
+  margin-top: 0.5rem;
+}
+
+.pw-strength-2 {
+  --pw-color: var(--erp-warning-solid);
+}
+
+.pw-strength-3 {
+  --pw-color: var(--erp-success-solid);
+}
+
+.pw-strength-bar {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+}
+
+.pw-strength-bar span {
+  height: 4px;
+  border-radius: 999px;
+  background: var(--erp-border);
+  transition: background-color 0.2s ease;
+}
+
+.pw-strength-1 .pw-strength-bar span:nth-child(-n + 1),
+.pw-strength-2 .pw-strength-bar span:nth-child(-n + 2),
+.pw-strength-3 .pw-strength-bar span {
+  background: var(--pw-color);
+}
+
+.pw-strength-text {
+  display: block;
+  margin-top: 0.375rem;
+  font-size: var(--erp-font-xs);
+  line-height: 1.5;
+  color: var(--erp-text-muted);
+}
+
+.pw-strength-text strong {
+  color: var(--pw-color);
+  font-weight: 600;
+}
+
 .login-alt {
   margin: 1rem 0 0;
   text-align: center;
