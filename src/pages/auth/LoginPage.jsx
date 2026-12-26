@@ -29,10 +29,15 @@ const cleanPhone = (v) => v.replace(/[\s()-]/g, '');
 const ROUTINE_REASON = /session (has )?expired|sign in again|jwt|token|unauthori[sz]ed/i;
 const BLOCKED_REASON = /blocked|suspended|inactive/i;
 
-function RoleChips({ role, onChange, labelId }) {
+function RoleChips({ role, onChange, labelId, options = ROLES }) {
   return (
-    <div className="role-chips" role="group" aria-labelledby={labelId}>
-      {ROLES.map((r) => (
+    <div
+      className="role-chips"
+      role="group"
+      aria-labelledby={labelId}
+      style={{ '--chips': options.length }}
+    >
+      {options.map((r) => (
         <button
           key={r.id}
           type="button"
@@ -125,38 +130,130 @@ function GoogleSignInButton({ clientId, onCredential, onError, disabled }) {
   );
 }
 
+const SIGNUP_ROLES = ROLES.filter((r) => r.id !== 'admin');
+const RESEND_SECONDS = 30;
+const DEMO_CODE = import.meta.env.DEV ? '123456' : '';
+
+function PasswordInput({ id, value, onChange, autoComplete, placeholder, describedBy }) {
+  const [show, setShow] = useState(false);
+  return (
+    <div className="login-password">
+      <input
+        id={id}
+        className="erp-input"
+        type={show ? 'text' : 'password'}
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        autoComplete={autoComplete}
+        placeholder={placeholder}
+        aria-describedby={describedBy}
+        maxLength={72}
+        required
+      />
+      <button
+        type="button"
+        className="login-password-toggle"
+        onClick={() => setShow((s) => !s)}
+        aria-label={show ? 'Hide password' : 'Show password'}
+        aria-pressed={show}
+      >
+        {show ? 'Hide' : 'Show'}
+      </button>
+    </div>
+  );
+}
+
+function PhoneField({ ids, phone, setPhone, phoneError, onBlur }) {
+  return (
+    <div className="field">
+      <label className="erp-label" htmlFor={`${ids}-phone`}>
+        Phone number
+      </label>
+      <div className={`login-phone${phoneError ? ' is-invalid' : ''}`}>
+        <span className="login-phone-prefix" aria-hidden="true">
+          <Icon name="phone" size={16} />
+        </span>
+        <input
+          id={`${ids}-phone`}
+          className="erp-input"
+          type="tel"
+          value={phone}
+          onChange={(e) => setPhone(e.target.value)}
+          onBlur={onBlur}
+          placeholder="+91 98765 43210"
+          inputMode="tel"
+          autoComplete="tel"
+          aria-invalid={!!phoneError}
+          aria-describedby={phoneError ? `${ids}-phone-err` : `${ids}-phone-help`}
+          required
+        />
+      </div>
+      {phoneError ? (
+        <small id={`${ids}-phone-err`} className="erp-field-error">
+          {phoneError}
+        </small>
+      ) : (
+        <small id={`${ids}-phone-help`} className="erp-field-help">
+          Use the same number every time, e.g. 98765 43210 or +91 98765 43210.
+        </small>
+      )}
+    </div>
+  );
+}
+
+const HEADINGS = {
+  signin: ['Sign in', 'Use your phone number and password.'],
+  otp: ['Sign in with OTP', 'We’ll text a one-time code to your phone.'],
+  signup: ['Create your account', 'We’ll text a code to verify your phone number.'],
+  reset: ['Reset your password', 'We’ll text a code to your registered phone number.'],
+};
+
 export default function LoginPage() {
-  const { user, loading, sendOtp, login, loginGoogle, loginGoogleToken } = useAuth();
+  const { user, loading, sendOtp, login, signup, loginPassword, resetPassword, loginGoogle, loginGoogleToken } =
+    useAuth();
   const location = useLocation();
   const [searchParams] = useSearchParams();
   const reason = searchParams.get('reason') || '';
   const ids = useId();
+  // signin = phone + password · otp = phone + texted code · signup = new account · reset = forgot password
+  const [mode, setMode] = useState(searchParams.get('mode') === 'signup' ? 'signup' : 'signin');
   const [step, setStep] = useState(1);
   const [phone, setPhone] = useState('');
   const [phoneTouched, setPhoneTouched] = useState(false);
-  const [otp, setOtp] = useState(import.meta.env.DEV ? '123456' : '');
+  const [otp, setOtp] = useState(DEMO_CODE);
   const [role, setRole] = useState('student');
   const [name, setName] = useState('');
+  const [password, setPassword] = useState('');
+  const [confirm, setConfirm] = useState('');
+  const [codeBySms, setCodeBySms] = useState(false);
+  const [resendIn, setResendIn] = useState(0);
   const [error, setError] = useState('');
   const [hint, setHint] = useState('');
   const [busy, setBusy] = useState(false);
   const [googleOpen, setGoogleOpen] = useState(false);
   const [googleEmail, setGoogleEmail] = useState('');
   // null until /auth/config answers; Google UI stays hidden until then (and when disabled).
-  const [googleCfg, setGoogleCfg] = useState(null);
+  const [authCfg, setAuthCfg] = useState(null);
 
   useEffect(() => {
     let alive = true;
     getAuthConfig()
-      .then((cfg) => alive && setGoogleCfg(cfg || { googleEnabled: false }))
-      .catch(() => alive && setGoogleCfg({ googleEnabled: false }));
+      .then((cfg) => alive && setAuthCfg(cfg || { googleEnabled: false }))
+      .catch(() => alive && setAuthCfg({ googleEnabled: false }));
     return () => {
       alive = false;
     };
   }, []);
 
-  const googleReal = Boolean(googleCfg?.googleEnabled && googleCfg?.googleClientId);
-  const googleDemo = Boolean(googleCfg?.googleEnabled && googleCfg?.demo && !googleCfg?.googleClientId);
+  useEffect(() => {
+    if (resendIn <= 0) return undefined;
+    const t = setTimeout(() => setResendIn((s) => s - 1), 1000);
+    return () => clearTimeout(t);
+  }, [resendIn]);
+
+  const googleReal = Boolean(authCfg?.googleEnabled && authCfg?.googleClientId);
+  const googleDemo = Boolean(authCfg?.googleEnabled && authCfg?.demo && !authCfg?.googleClientId);
+  const smsEnabled = Boolean(authCfg?.smsEnabled);
 
   const phoneValid = PHONE_RE.test(cleanPhone(phone));
   const phoneError =
@@ -164,6 +261,7 @@ export default function LoginPage() {
       ? 'Enter 8–15 digits, with an optional leading + and country code.'
       : '';
   const routineReason = reason && ROUTINE_REASON.test(reason) && !BLOCKED_REASON.test(reason);
+  const purpose = mode === 'otp' ? 'login' : mode;
 
   if (!loading && user) {
     const from = location.state?.from;
@@ -171,6 +269,23 @@ export default function LoginPage() {
     const target = pathBelongsToRole(fromPath, user.role) ? fromPath : homePathFor(user.role);
     return <Navigate to={target} replace />;
   }
+
+  const clearMessages = () => {
+    setError('');
+    setHint('');
+  };
+
+  const switchMode = (next) => {
+    setMode(next);
+    setStep(1);
+    setOtp(DEMO_CODE);
+    setPassword('');
+    setConfirm('');
+    setResendIn(0);
+    setGoogleOpen(false);
+    clearMessages();
+    if (next === 'signup' && role === 'admin') setRole('student');
+  };
 
   const handleError = (err) => {
     const match = err?.status === 409 && /already registered as (\w+)/i.exec(err.message || '');
@@ -187,64 +302,81 @@ export default function LoginPage() {
     setError(errorMessage(err));
   };
 
-  const onSend = async (e) => {
-    e.preventDefault();
+  const run = async (fn) => {
+    clearMessages();
+    setBusy(true);
+    try {
+      await fn();
+    } catch (err) {
+      handleError(err);
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const checkNewPassword = () => {
+    if (password.length < 8) return 'Password must be at least 8 characters.';
+    if (password !== confirm) return 'The two passwords do not match.';
+    return '';
+  };
+
+  const requestCode = (e) => {
+    e?.preventDefault();
     setPhoneTouched(true);
     if (!phoneValid) return;
-    setError('');
-    setHint('');
-    setBusy(true);
-    try {
-      await sendOtp(cleanPhone(phone));
+    if (mode === 'signup' && name.trim().length < 2) {
+      setError('Enter your full name.');
+      return;
+    }
+    run(async () => {
+      const data = await sendOtp(cleanPhone(phone), purpose, mode === 'signup' ? name.trim() : '');
+      setCodeBySms(Boolean(data?.sms));
+      setOtp(data?.sms ? '' : DEMO_CODE);
       setStep(2);
-    } catch (err) {
-      handleError(err);
-    } finally {
-      setBusy(false);
-    }
+      setResendIn(data?.sms ? RESEND_SECONDS : 0);
+    });
   };
 
-  const onVerify = async (e) => {
+  const onPasswordLogin = (e) => {
     e.preventDefault();
-    setError('');
-    setBusy(true);
-    try {
-      await login({ phone: cleanPhone(phone), otp, role, name });
-      setHint('');
-    } catch (err) {
-      handleError(err);
-    } finally {
-      setBusy(false);
+    setPhoneTouched(true);
+    if (!phoneValid || !password) return;
+    run(() => loginPassword({ phone: cleanPhone(phone), password, role }));
+  };
+
+  const onVerifyCode = (e) => {
+    e.preventDefault();
+    if (!/^\d{6}$/.test(otp)) {
+      setError('Enter the 6-digit code.');
+      return;
+    }
+    if (mode === 'otp') {
+      run(() => login({ phone: cleanPhone(phone), otp, role, name }));
+      return;
+    }
+    const problem = checkNewPassword();
+    if (problem) {
+      setError(problem);
+      return;
+    }
+    if (mode === 'signup') {
+      run(() => signup({ phone: cleanPhone(phone), otp, role, name: name.trim(), password }));
+    } else {
+      run(() => resetPassword({ phone: cleanPhone(phone), otp, password }));
     }
   };
 
-  const onGoogleCredential = async (credential) => {
-    setError('');
-    setBusy(true);
-    try {
-      await loginGoogleToken({ credential, role, name });
-      setHint('');
-    } catch (err) {
-      handleError(err);
-    } finally {
-      setBusy(false);
-    }
-  };
+  const onGoogleCredential = (credential) => run(() => loginGoogleToken({ credential, role, name }));
 
-  const onGoogle = async (e) => {
+  const onGoogle = (e) => {
     e.preventDefault();
     if (!googleEmail.trim()) return;
-    setError('');
-    setBusy(true);
-    try {
-      await loginGoogle({ email: googleEmail.trim(), role, name });
-      setHint('');
-    } catch (err) {
-      handleError(err);
-    } finally {
-      setBusy(false);
-    }
+    run(() => loginGoogle({ email: googleEmail.trim(), role, name }));
   };
+
+  const [title, subtitle] = HEADINGS[mode];
+  const inSignIn = mode === 'signin' || mode === 'otp';
+  const showGoogle = inSignIn && step === 1 && (googleReal || googleDemo);
 
   return (
     <div className="login-page">
@@ -290,21 +422,44 @@ export default function LoginPage() {
         </div>
 
         <div className="login-card">
+          {mode !== 'reset' ? (
+            <div className="role-chips login-tabs" role="tablist" aria-label="Sign in or create account">
+              <button
+                type="button"
+                role="tab"
+                aria-selected={inSignIn}
+                className={`role-chip ${inSignIn ? 'active' : ''}`}
+                onClick={() => !inSignIn && switchMode('signin')}
+              >
+                Sign in
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={mode === 'signup'}
+                className={`role-chip ${mode === 'signup' ? 'active' : ''}`}
+                onClick={() => mode !== 'signup' && switchMode('signup')}
+              >
+                Create account
+              </button>
+            </div>
+          ) : null}
+
           <div className="login-card-head">
-            <h2>{step === 1 ? 'Sign in' : 'Enter your code'}</h2>
+            <h2>{step === 2 ? 'Enter your code' : title}</h2>
             <p className="muted">
               {step === 1 ? (
-                'Choose your role and we’ll text you a one-time code.'
+                subtitle
               ) : (
                 <>
-                  We sent a 6-digit code to <strong>{cleanPhone(phone)}</strong>.{' '}
+                  {codeBySms ? 'We sent a 6-digit code by SMS to ' : 'Enter the demo code for '}
+                  <strong>{cleanPhone(phone)}</strong>.{' '}
                   <button
                     type="button"
                     className="erp-link"
                     onClick={() => {
                       setStep(1);
-                      setError('');
-                      setHint('');
+                      clearMessages();
                     }}
                   >
                     Change
@@ -336,118 +491,131 @@ export default function LoginPage() {
             </Banner>
           )}
 
-          {step === 1 ? (
-            <>
-              <form onSubmit={onSend} noValidate>
+          {/* ── Sign in with password ── */}
+          {mode === 'signin' ? (
+            <form onSubmit={onPasswordLogin} noValidate>
+              <div className="field">
+                <span className="erp-label" id={`${ids}-role`}>
+                  I am a
+                </span>
+                <RoleChips role={role} onChange={setRole} labelId={`${ids}-role`} />
+              </div>
+              <PhoneField
+                ids={ids}
+                phone={phone}
+                setPhone={setPhone}
+                phoneError={phoneError}
+                onBlur={() => setPhoneTouched(true)}
+              />
+              <div className="field">
+                <div className="login-label-row">
+                  <label className="erp-label" htmlFor={`${ids}-password`}>
+                    Password
+                  </label>
+                  <button type="button" className="erp-link login-forgot" onClick={() => switchMode('reset')}>
+                    Forgot password?
+                  </button>
+                </div>
+                <PasswordInput
+                  id={`${ids}-password`}
+                  value={password}
+                  onChange={setPassword}
+                  autoComplete="current-password"
+                  placeholder="Your password"
+                />
+              </div>
+              <ErpButton
+                type="submit"
+                size="lg"
+                disabled={busy || !password}
+                loading={busy && !googleOpen}
+                className="erp-full"
+                iconRight={busy ? undefined : 'arrow-right'}
+              >
+                {busy && !googleOpen ? 'Signing in…' : 'Sign in'}
+              </ErpButton>
+              <p className="login-alt">
+                <button type="button" className="erp-link" onClick={() => switchMode('otp')}>
+                  Sign in with OTP instead
+                </button>
+              </p>
+            </form>
+          ) : null}
+
+          {/* ── Step 1 of OTP sign-in, sign-up and reset: ask for the phone (and name) ── */}
+          {mode !== 'signin' && step === 1 ? (
+            <form onSubmit={requestCode} noValidate>
+              {mode !== 'reset' ? (
                 <div className="field">
-                  <span className="erp-label" id={`${ids}-role`}>
+                  <span className="erp-label" id={`${ids}-role1`}>
                     I am a
                   </span>
-                  <RoleChips role={role} onChange={setRole} labelId={`${ids}-role`} />
-                </div>
-                <div className="field">
-                  <label className="erp-label" htmlFor={`${ids}-phone`}>
-                    Phone number
-                  </label>
-                  <div className={`login-phone${phoneError ? ' is-invalid' : ''}`}>
-                    <span className="login-phone-prefix" aria-hidden="true">
-                      <Icon name="phone" size={16} />
-                    </span>
-                    <input
-                      id={`${ids}-phone`}
-                      className="erp-input"
-                      type="tel"
-                      value={phone}
-                      onChange={(e) => setPhone(e.target.value)}
-                      onBlur={() => setPhoneTouched(true)}
-                      placeholder="+91 98765 43210"
-                      inputMode="tel"
-                      autoComplete="tel"
-                      aria-invalid={!!phoneError}
-                      aria-describedby={phoneError ? `${ids}-phone-err` : `${ids}-phone-help`}
-                      required
-                    />
-                  </div>
-                  {phoneError ? (
-                    <small id={`${ids}-phone-err`} className="erp-field-error">
-                      {phoneError}
-                    </small>
-                  ) : (
-                    <small id={`${ids}-phone-help`} className="erp-field-help">
-                      Include your country code, e.g. +44 or +91.
-                    </small>
-                  )}
-                </div>
-                <ErpButton
-                  type="submit"
-                  size="lg"
-                  disabled={busy}
-                  loading={busy && !googleOpen}
-                  className="erp-full"
-                  iconRight={busy ? undefined : 'arrow-right'}
-                >
-                  {busy && !googleOpen ? 'Sending…' : 'Send OTP'}
-                </ErpButton>
-              </form>
-
-              {googleReal || googleDemo ? (
-                <div className="login-divider" role="separator">
-                  <span>or</span>
+                  <RoleChips
+                    role={role}
+                    onChange={setRole}
+                    labelId={`${ids}-role1`}
+                    options={mode === 'signup' ? SIGNUP_ROLES : ROLES}
+                  />
                 </div>
               ) : null}
+              {mode === 'signup' ? (
+                <div className="field">
+                  <label className="erp-label" htmlFor={`${ids}-name`}>
+                    Full name
+                  </label>
+                  <input
+                    id={`${ids}-name`}
+                    className="erp-input"
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    placeholder="e.g. Aanya Sharma"
+                    autoComplete="name"
+                    maxLength={80}
+                    required
+                  />
+                </div>
+              ) : null}
+              <PhoneField
+                ids={ids}
+                phone={phone}
+                setPhone={setPhone}
+                phoneError={phoneError}
+                onBlur={() => setPhoneTouched(true)}
+              />
+              <ErpButton
+                type="submit"
+                size="lg"
+                disabled={busy}
+                loading={busy && !googleOpen}
+                className="erp-full"
+                iconRight={busy ? undefined : 'arrow-right'}
+              >
+                {busy && !googleOpen ? 'Sending…' : 'Send code'}
+              </ErpButton>
+              <p className="login-alt">
+                {mode === 'otp' ? (
+                  <button type="button" className="erp-link" onClick={() => switchMode('signin')}>
+                    Sign in with password instead
+                  </button>
+                ) : mode === 'signup' ? (
+                  <>
+                    Already have an account?{' '}
+                    <button type="button" className="erp-link" onClick={() => switchMode('signin')}>
+                      Sign in
+                    </button>
+                  </>
+                ) : (
+                  <button type="button" className="erp-link" onClick={() => switchMode('signin')}>
+                    Back to sign in
+                  </button>
+                )}
+              </p>
+            </form>
+          ) : null}
 
-              {googleReal ? (
-                <GoogleSignInButton
-                  clientId={googleCfg.googleClientId}
-                  onCredential={onGoogleCredential}
-                  onError={(err) => setError(errorMessage(err))}
-                  disabled={busy}
-                />
-              ) : !googleDemo ? null : googleOpen ? (
-                <form onSubmit={onGoogle} className="login-google-form">
-                  <div className="field">
-                    <label className="erp-label" htmlFor={`${ids}-gmail`}>
-                      Demo Google email
-                    </label>
-                    <input
-                      id={`${ids}-gmail`}
-                      className="erp-input"
-                      type="email"
-                      value={googleEmail}
-                      onChange={(e) => setGoogleEmail(e.target.value)}
-                      placeholder={`${role}@ibdp.demo`}
-                      autoComplete="email"
-                      required
-                    />
-                  </div>
-                  <div className="row">
-                    <ErpButton type="submit" variant="secondary" disabled={busy} loading={busy}>
-                      {busy ? 'Signing in…' : 'Continue with Google'}
-                    </ErpButton>
-                    <ErpButton type="button" variant="ghost" onClick={() => setGoogleOpen(false)}>
-                      Cancel
-                    </ErpButton>
-                  </div>
-                </form>
-              ) : (
-                <button
-                  type="button"
-                  className="erp-btn-secondary erp-btn-lg erp-full"
-                  disabled={busy}
-                  onClick={() => {
-                    setGoogleEmail((v) => v || `${role}@ibdp.demo`);
-                    setGoogleOpen(true);
-                  }}
-                >
-                  <span className="login-google-mark" aria-hidden="true">
-                    G
-                  </span>
-                  Continue with Google (demo)
-                </button>
-              )}
-            </>
-          ) : (
-            <form onSubmit={onVerify}>
+          {/* ── Step 2: enter the code (+ new password for sign-up / reset) ── */}
+          {mode !== 'signin' && step === 2 ? (
+            <form onSubmit={onVerifyCode} noValidate>
               <div className="field">
                 <label className="erp-label" htmlFor={`${ids}-otp`}>
                   Verification code
@@ -465,26 +633,77 @@ export default function LoginPage() {
                   placeholder="••••••"
                   required
                 />
+                {codeBySms ? (
+                  <small className="erp-field-help">
+                    {resendIn > 0 ? (
+                      `Didn’t get it? You can ask for a new code in ${resendIn}s.`
+                    ) : (
+                      <>
+                        Didn’t get it?{' '}
+                        <button type="button" className="erp-link" disabled={busy} onClick={() => requestCode()}>
+                          Send a new code
+                        </button>
+                      </>
+                    )}
+                  </small>
+                ) : null}
               </div>
-              <div className="field">
-                <span className="erp-label" id={`${ids}-role2`}>
-                  I am a
-                </span>
-                <RoleChips role={role} onChange={setRole} labelId={`${ids}-role2`} />
-              </div>
-              <div className="field">
-                <label className="erp-label" htmlFor={`${ids}-name`}>
-                  Your name <span className="erp-label-optional">(new accounts only)</span>
-                </label>
-                <input
-                  id={`${ids}-name`}
-                  className="erp-input"
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  placeholder="e.g. Aanya Sharma"
-                  autoComplete="name"
-                />
-              </div>
+
+              {mode === 'otp' ? (
+                <>
+                  <div className="field">
+                    <span className="erp-label" id={`${ids}-role2`}>
+                      I am a
+                    </span>
+                    <RoleChips role={role} onChange={setRole} labelId={`${ids}-role2`} />
+                  </div>
+                  <div className="field">
+                    <label className="erp-label" htmlFor={`${ids}-oname`}>
+                      Your name <span className="erp-label-optional">(new accounts only)</span>
+                    </label>
+                    <input
+                      id={`${ids}-oname`}
+                      className="erp-input"
+                      value={name}
+                      onChange={(e) => setName(e.target.value)}
+                      placeholder="e.g. Aanya Sharma"
+                      autoComplete="name"
+                    />
+                  </div>
+                </>
+              ) : (
+                <>
+                  <div className="field">
+                    <label className="erp-label" htmlFor={`${ids}-newpw`}>
+                      {mode === 'reset' ? 'New password' : 'Create a password'}
+                    </label>
+                    <PasswordInput
+                      id={`${ids}-newpw`}
+                      value={password}
+                      onChange={setPassword}
+                      autoComplete="new-password"
+                      placeholder="At least 8 characters"
+                      describedBy={`${ids}-pw-help`}
+                    />
+                    <small id={`${ids}-pw-help`} className="erp-field-help">
+                      At least 8 characters. Don’t reuse a password from another site.
+                    </small>
+                  </div>
+                  <div className="field">
+                    <label className="erp-label" htmlFor={`${ids}-confirm`}>
+                      Confirm password
+                    </label>
+                    <PasswordInput
+                      id={`${ids}-confirm`}
+                      value={confirm}
+                      onChange={setConfirm}
+                      autoComplete="new-password"
+                      placeholder="Type it again"
+                    />
+                  </div>
+                </>
+              )}
+
               <div className="login-actions">
                 <ErpButton
                   type="button"
@@ -493,22 +712,84 @@ export default function LoginPage() {
                   icon="arrow-left"
                   onClick={() => {
                     setStep(1);
-                    setError('');
-                    setHint('');
+                    clearMessages();
                   }}
                 >
                   Back
                 </ErpButton>
                 <ErpButton type="submit" size="lg" disabled={busy} loading={busy}>
-                  {busy ? 'Verifying…' : 'Continue'}
+                  {busy
+                    ? 'Please wait…'
+                    : mode === 'signup'
+                      ? 'Create account'
+                      : mode === 'reset'
+                        ? 'Save password & sign in'
+                        : 'Continue'}
                 </ErpButton>
               </div>
             </form>
+          ) : null}
+
+          {showGoogle ? (
+            <div className="login-divider" role="separator">
+              <span>or</span>
+            </div>
+          ) : null}
+
+          {!showGoogle ? null : googleReal ? (
+            <GoogleSignInButton
+              clientId={authCfg.googleClientId}
+              onCredential={onGoogleCredential}
+              onError={(err) => setError(errorMessage(err))}
+              disabled={busy}
+            />
+          ) : googleOpen ? (
+            <form onSubmit={onGoogle} className="login-google-form">
+              <div className="field">
+                <label className="erp-label" htmlFor={`${ids}-gmail`}>
+                  Demo Google email
+                </label>
+                <input
+                  id={`${ids}-gmail`}
+                  className="erp-input"
+                  type="email"
+                  value={googleEmail}
+                  onChange={(e) => setGoogleEmail(e.target.value)}
+                  placeholder={`${role}@ibdp.demo`}
+                  autoComplete="email"
+                  required
+                />
+              </div>
+              <div className="row">
+                <ErpButton type="submit" variant="secondary" disabled={busy} loading={busy}>
+                  {busy ? 'Signing in…' : 'Continue with Google'}
+                </ErpButton>
+                <ErpButton type="button" variant="ghost" onClick={() => setGoogleOpen(false)}>
+                  Cancel
+                </ErpButton>
+              </div>
+            </form>
+          ) : (
+            <button
+              type="button"
+              className="erp-btn-secondary erp-btn-lg erp-full"
+              disabled={busy}
+              onClick={() => {
+                setGoogleEmail((v) => v || `${role}@ibdp.demo`);
+                setGoogleOpen(true);
+              }}
+            >
+              <span className="login-google-mark" aria-hidden="true">
+                G
+              </span>
+              Continue with Google (demo)
+            </button>
           )}
 
           <div className="demo-hint muted">
-            <strong>Demo:</strong> OTP is always 123456 — student 7777777777 · tutor 8888888888 ·
-            parent 6666666666 · admin 9999999999.
+            <strong>Demo accounts:</strong> use “Sign in with OTP” and code 123456 — student 7777777777 · tutor
+            8888888888 · parent 6666666666 · admin 9999999999.
+            {smsEnabled ? ' Every other number gets a real SMS code.' : ''}
             {googleDemo
               ? ' Google demo: student@ibdp.demo, tutor@ibdp.demo, parent@ibdp.demo, admin@ibdp.demo.'
               : ''}

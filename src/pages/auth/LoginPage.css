@@ -231,7 +231,7 @@
 /* Role segmented control */
 .role-chips {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(var(--chips, 4), minmax(0, 1fr));
   gap: 2px;
   padding: 3px;
   border-radius: var(--erp-radius-md);
@@ -264,6 +264,72 @@
 .role-chip:focus-visible {
   outline: none;
   box-shadow: var(--erp-focus-ring);
+}
+
+/* Sign in / Create account switch above the card heading */
+.role-chips.login-tabs {
+  --chips: 2;
+  margin-bottom: 1.5rem;
+}
+
+.login-tabs .role-chip {
+  min-height: 38px;
+  font-size: var(--erp-font-base);
+}
+
+/* Label with a link on the right (Password · Forgot password?) */
+.login-label-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.login-forgot {
+  font-size: var(--erp-font-sm);
+}
+
+/* Password input with a Show / Hide button inside */
+.login-password {
+  position: relative;
+}
+
+.login-password .erp-input {
+  padding-right: 4rem;
+}
+
+.login-password-toggle {
+  position: absolute;
+  right: 0.375rem;
+  top: 50%;
+  transform: translateY(-50%);
+  min-height: 28px;
+  padding: 0 0.625rem;
+  border: 0;
+  border-radius: var(--erp-radius-sm);
+  background: transparent;
+  color: var(--erp-text-muted);
+  font-size: var(--erp-font-sm);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.login-password-toggle:hover {
+  color: var(--erp-text-primary);
+  background: var(--erp-surface-hover);
+}
+
+.login-password-toggle:focus-visible {
+  outline: none;
+  box-shadow: var(--erp-focus-ring);
+}
+
+/* "Sign in with OTP instead" / "Already have an account?" under a form */
+.login-alt {
+  margin: 1rem 0 0;
+  text-align: center;
+  font-size: var(--erp-font-sm);
+  color: var(--erp-text-muted);
 }
 
 /* Phone input with leading icon */

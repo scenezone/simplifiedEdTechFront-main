@@ -1,7 +1,12 @@
 import { api, apiGet, apiPost, apiPatch, apiDelete } from './client';
 
-export const sendOtp = (phone) => apiPost('/api/auth/send-otp', { phone });
+/** purpose: 'login' (OTP sign-in) | 'signup' (new account) | 'reset' (forgot password). */
+export const sendOtp = (phone, purpose = 'login', name = '') =>
+  apiPost('/api/auth/send-otp', { phone, purpose, ...(name ? { name } : {}) });
 export const verifyOtp = (payload) => apiPost('/api/auth/verify-otp', payload);
+export const signupApi = (payload) => apiPost('/api/auth/signup', payload);
+export const loginPasswordApi = (payload) => apiPost('/api/auth/login-password', payload);
+export const resetPasswordApi = (payload) => apiPost('/api/auth/reset-password', payload);
 export const googleLoginApi = (payload) => apiPost('/api/auth/google', payload);
 export const logoutApi = () => apiPost('/api/auth/logout', {});
 export const getMe = () => apiGet('/api/auth/me');

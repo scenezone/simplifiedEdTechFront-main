@@ -5,6 +5,9 @@ import {
   logoutApi,
   verifyOtp as verifyOtpApi,
   sendOtp as sendOtpApi,
+  signupApi,
+  loginPasswordApi,
+  resetPasswordApi,
   googleLoginApi,
 } from '../api';
 import { AUTH_EXPIRED_EVENT, setToken } from '../api/client';
@@ -91,7 +94,10 @@ export function AuthProvider({ children }) {
     return () => window.removeEventListener(AUTH_EXPIRED_EVENT, onExpired);
   }, [navigate]);
 
-  const sendOtp = useCallback(async (phone) => sendOtpApi(phone), []);
+  const sendOtp = useCallback(
+    async (phone, purpose = 'login', name = '') => sendOtpApi(phone, purpose, name),
+    []
+  );
 
   const completeLogin = useCallback(
     async (data) => {
@@ -114,6 +120,22 @@ export function AuthProvider({ children }) {
   const login = useCallback(
     async ({ phone, otp, role, name }) =>
       completeLogin(await verifyOtpApi({ phone, otp, role, name })),
+    [completeLogin]
+  );
+
+  const signup = useCallback(
+    async ({ phone, otp, role, name, password }) =>
+      completeLogin(await signupApi({ phone, otp, role, name, password })),
+    [completeLogin]
+  );
+
+  const loginPassword = useCallback(
+    async ({ phone, password, role }) => completeLogin(await loginPasswordApi({ phone, password, role })),
+    [completeLogin]
+  );
+
+  const resetPassword = useCallback(
+    async ({ phone, otp, password }) => completeLogin(await resetPasswordApi({ phone, otp, password })),
     [completeLogin]
   );
 
@@ -147,13 +169,30 @@ export function AuthProvider({ children }) {
       sessionError,
       sendOtp,
       login,
+      signup,
+      loginPassword,
+      resetPassword,
       loginGoogle,
       loginGoogleToken,
       logout,
       refresh,
       homePath: user ? homePathFor(user.role) : '/login',
     }),
-    [user, profile, loading, sessionError, sendOtp, login, loginGoogle, loginGoogleToken, logout, refresh]
+    [
+      user,
+      profile,
+      loading,
+      sessionError,
+      sendOtp,
+      login,
+      signup,
+      loginPassword,
+      resetPassword,
+      loginGoogle,
+      loginGoogleToken,
+      logout,
+      refresh,
+    ]
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
