@@ -402,20 +402,6 @@
   width: 100%;
 }
 
-.demo-hint {
-  margin-top: 1.75rem;
-  padding-top: 1rem;
-  border-top: 1px solid var(--erp-divider);
-  font-size: var(--erp-font-xs);
-  line-height: 1.6;
-  color: var(--erp-text-muted);
-}
-
-.demo-hint strong {
-  color: var(--erp-text-secondary);
-  font-weight: 500;
-}
-
 .eyebrow {
   margin: 0;
   font-size: var(--erp-font-xs);

@@ -253,7 +253,6 @@ export default function LoginPage() {
 
   const googleReal = Boolean(authCfg?.googleEnabled && authCfg?.googleClientId);
   const googleDemo = Boolean(authCfg?.googleEnabled && authCfg?.demo && !authCfg?.googleClientId);
-  const smsEnabled = Boolean(authCfg?.smsEnabled);
 
   const phoneValid = PHONE_RE.test(cleanPhone(phone));
   const phoneError =
@@ -785,15 +784,6 @@ export default function LoginPage() {
               Continue with Google (demo)
             </button>
           )}
-
-          <div className="demo-hint muted">
-            <strong>Demo accounts:</strong> use “Sign in with OTP” and code 123456 — student 7777777777 · tutor
-            8888888888 · parent 6666666666 · admin 9999999999.
-            {smsEnabled ? ' Every other number gets a real SMS code.' : ''}
-            {googleDemo
-              ? ' Google demo: student@ibdp.demo, tutor@ibdp.demo, parent@ibdp.demo, admin@ibdp.demo.'
-              : ''}
-          </div>
         </div>
         <BusinessFooter className="biz-footer-login" />
       </main>
