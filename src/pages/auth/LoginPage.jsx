@@ -327,6 +327,12 @@ export default function LoginPage() {
       setError('Enter your full name.');
       return;
     }
+    // Sign-up asks for the password up front, so check it before spending an SMS.
+    const pwProblem = mode === 'signup' ? checkNewPassword() : '';
+    if (pwProblem) {
+      setError(pwProblem);
+      return;
+    }
     run(async () => {
       const data = await sendOtp(cleanPhone(phone), purpose, mode === 'signup' ? name.trim() : '');
       setCodeBySms(Boolean(data?.sms));
@@ -372,6 +378,39 @@ export default function LoginPage() {
     if (!googleEmail.trim()) return;
     run(() => loginGoogle({ email: googleEmail.trim(), role, name }));
   };
+
+  const newPasswordFields = (
+    <>
+      <div className="field">
+        <label className="erp-label" htmlFor={`${ids}-newpw`}>
+          {mode === 'reset' ? 'New password' : 'Create a password'}
+        </label>
+        <PasswordInput
+          id={`${ids}-newpw`}
+          value={password}
+          onChange={setPassword}
+          autoComplete="new-password"
+          placeholder="At least 8 characters"
+          describedBy={`${ids}-pw-help`}
+        />
+        <small id={`${ids}-pw-help`} className="erp-field-help">
+          At least 8 characters. Don’t reuse a password from another site.
+        </small>
+      </div>
+      <div className="field">
+        <label className="erp-label" htmlFor={`${ids}-confirm`}>
+          Confirm password
+        </label>
+        <PasswordInput
+          id={`${ids}-confirm`}
+          value={confirm}
+          onChange={setConfirm}
+          autoComplete="new-password"
+          placeholder="Type it again"
+        />
+      </div>
+    </>
+  );
 
   const [title, subtitle] = HEADINGS[mode];
   const inSignIn = mode === 'signin' || mode === 'otp';
@@ -581,6 +620,7 @@ export default function LoginPage() {
                 phoneError={phoneError}
                 onBlur={() => setPhoneTouched(true)}
               />
+              {mode === 'signup' ? newPasswordFields : null}
               <ErpButton
                 type="submit"
                 size="lg"
@@ -670,38 +710,9 @@ export default function LoginPage() {
                     />
                   </div>
                 </>
-              ) : (
-                <>
-                  <div className="field">
-                    <label className="erp-label" htmlFor={`${ids}-newpw`}>
-                      {mode === 'reset' ? 'New password' : 'Create a password'}
-                    </label>
-                    <PasswordInput
-                      id={`${ids}-newpw`}
-                      value={password}
-                      onChange={setPassword}
-                      autoComplete="new-password"
-                      placeholder="At least 8 characters"
-                      describedBy={`${ids}-pw-help`}
-                    />
-                    <small id={`${ids}-pw-help`} className="erp-field-help">
-                      At least 8 characters. Don’t reuse a password from another site.
-                    </small>
-                  </div>
-                  <div className="field">
-                    <label className="erp-label" htmlFor={`${ids}-confirm`}>
-                      Confirm password
-                    </label>
-                    <PasswordInput
-                      id={`${ids}-confirm`}
-                      value={confirm}
-                      onChange={setConfirm}
-                      autoComplete="new-password"
-                      placeholder="Type it again"
-                    />
-                  </div>
-                </>
-              )}
+              ) : mode === 'reset' ? (
+                newPasswordFields
+              ) : null}
 
               <div className="login-actions">
                 <ErpButton
