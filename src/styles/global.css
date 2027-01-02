@@ -38,7 +38,7 @@ h2,
 h3,
 h4,
 .display {
-  font-family: var(--erp-font-sans);
+  font-family: var(--erp-font-heading);
   font-weight: 600;
   line-height: 1.3;
   color: var(--erp-text-primary);
@@ -46,16 +46,17 @@ h4,
 }
 
 h1 {
-  font-size: var(--erp-font-lg);
+  color: var(--erp-heading);
+  font-size: var(--erp-font-xl);
   letter-spacing: -0.01em;
 }
 
 h2 {
-  font-size: 15px;
+  font-size: 18px;
 }
 
 h3 {
-  font-size: var(--erp-font-base);
+  font-size: var(--erp-font-md);
 }
 
 h4 {

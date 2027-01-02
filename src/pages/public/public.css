@@ -1,47 +1,9 @@
 /* ── Public pages: About us, Contact us ── */
 
 .public-page {
-  max-width: 1040px;
+  max-width: 1440px;
   margin: 0 auto;
-  padding: 1.25rem clamp(1rem, 4vw, 2rem) 2rem;
-}
-
-.public-header,
-.public-header-actions,
-.public-brand {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-}
-
-.public-header {
-  flex-wrap: wrap;
-  justify-content: space-between;
-  padding-bottom: 1.25rem;
-  border-bottom: 1px solid var(--erp-border);
-}
-
-.public-brand {
-  color: var(--erp-text-primary);
-  line-height: 1.2;
-}
-
-.public-brand img {
-  border-radius: var(--erp-radius-md);
-}
-
-.public-brand strong,
-.public-brand small {
-  display: block;
-}
-
-.public-brand strong {
-  font-size: var(--erp-font-md);
-}
-
-.public-brand small {
-  color: var(--erp-text-muted);
-  font-weight: 600;
+  padding: 0 clamp(16px, 4vw, 64px) 24px;
 }
 
 .public-main section {
@@ -51,14 +13,16 @@
 .public-main h1 {
   margin: 0 0 1.25rem;
   font-family: var(--erp-font-display);
-  font-weight: 400;
-  font-size: clamp(34px, 5vw, 52px);
+  font-weight: 700;
+  color: var(--erp-heading);
+  font-size: clamp(38px, 4.4vw, 56px);
   line-height: 1.1;
 }
 
 .public-main h2 {
   margin: 0 0 1rem;
-  font-size: var(--erp-font-lg);
+  color: var(--erp-heading);
+  font-size: var(--erp-font-xl);
 }
 
 .public-main p,
@@ -83,7 +47,7 @@
 }
 
 .public-card {
-  padding: 1.125rem;
+  padding: 1.5rem;
   border: 1px solid var(--erp-border);
   border-radius: var(--erp-radius-lg);
   background: var(--erp-surface);

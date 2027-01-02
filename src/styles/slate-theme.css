@@ -1,5 +1,6 @@
 /**
- * "Scholar" design system — tokens + component chrome.
+ * Scholaris design system — tokens + component chrome. Colours, type and shape follow the
+ * Scholaris Brand Guidelines v1.0 (antique gold on obsidian); dark is the main brand look.
  * Tokens live on [data-erp-mode] so both modes work without JS generation.
  * Variable names are kept from the previous theme so every page keeps working;
  * new tokens: --erp-radius-*, --erp-shadow-*, --erp-brand-*, --erp-{status}-bg/text,
@@ -15,61 +16,65 @@
 
   /* Type */
   --erp-font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --erp-font-display: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
-  --erp-font-xs: 12px;
-  --erp-font-sm: 13px;
-  --erp-font-base: 14px;
+  --erp-font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  /* Brand type: Plus Jakarta Sans headings, Cormorant Garamond hero, Cinzel wordmark, Inter body. */
+  --erp-font-heading: 'Plus Jakarta Sans', 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --erp-font-brand: 'Cinzel', Georgia, serif;
+  --erp-heading: #735b29;
+  --erp-font-xs: 13px;
+  --erp-font-sm: 14px;
+  --erp-font-base: 15px;
   --erp-font-md: 16px;
   --erp-font-lg: 20px;
   --erp-font-xl: 24px;
-  --erp-font-2xl: 30px;
+  --erp-font-2xl: 32px;
 
   /* Shape + motion */
-  --erp-radius-sm: 6px;
+  --erp-radius-sm: 8px;
   --erp-radius-md: 8px;
   --erp-radius-lg: 12px;
   --erp-radius-xl: 16px;
   --erp-radius-full: 999px;
   --erp-ease: cubic-bezier(0.16, 1, 0.3, 1);
-  --erp-motion: 150ms ease-out;
-  --erp-control-h: 36px;
-  --erp-control-h-sm: 32px;
-  --erp-content-max: 1200px;
+  --erp-motion: 200ms ease-in-out;
+  --erp-control-h: 44px;
+  --erp-control-h-sm: 40px;
+  --erp-content-max: 1440px;
 
   --erp-mode: light;
   --erp-color-scheme: light;
 
   /* Brand */
-  --erp-brand-50: #eef2ff;
-  --erp-brand-100: #e0e7ff;
-  --erp-brand-600: #4f46e5;
-  --erp-brand-700: #4338ca;
-  --erp-accent: #4f46e5;
-  --erp-accent-hover: #4338ca;
-  --erp-accent-muted: #eef2ff;
-  --erp-on-accent: #ffffff;
-  --erp-btn-primary-bg: #4f46e5;
-  --erp-btn-primary-hover: #4338ca;
+  --erp-brand-50: #f4edda;
+  --erp-brand-100: #e9ddbd;
+  --erp-brand-600: #a88b4a;
+  --erp-brand-700: #6b5526;
+  --erp-accent: #735b29;
+  --erp-accent-hover: #59492c;
+  --erp-accent-muted: #f4edda;
+  --erp-on-accent: #0b0d10;
+  --erp-btn-primary-bg: #a88b4a;
+  --erp-btn-primary-hover: #c4ad78;
 
   /* Canvas + surfaces */
-  --erp-bg: #f7f7f8;
+  --erp-bg: #f8f5ee;
   --erp-surface: #ffffff;
-  --erp-surface-muted: #fafafa;
-  --erp-surface-hover: #f4f4f5;
-  --erp-surface-alt: #fafafa;
+  --erp-surface-muted: #fbf9f4;
+  --erp-surface-hover: #f2eee5;
+  --erp-surface-alt: #fbf9f4;
   --erp-glass: #ffffff;
   --erp-glass-elevated: #ffffff;
   --erp-input-bg: #ffffff;
 
-  --erp-border: #e7e7ea;
-  --erp-border-strong: #d4d4d8;
-  --erp-divider: #f0f0f2;
+  --erp-border: #e4dccb;
+  --erp-border-strong: #8f8369;
+  --erp-divider: #eee8da;
 
   /* Text */
-  --erp-text-primary: #18181b;
-  --erp-text-secondary: #3f3f46;
-  --erp-text-muted: #71717a;
-  --erp-text-faint: #a1a1aa;
+  --erp-text-primary: #161616;
+  --erp-text-secondary: #3d3a33;
+  --erp-text-muted: #676154;
+  --erp-text-faint: #7a7365;
 
   /* Status (text + tinted bg) */
   --erp-success-text: #047857;
@@ -80,7 +85,7 @@
   --erp-warning-solid: #d97706;
   --erp-warning-bg: #fffbeb;
   --erp-warning-border: #fde68a;
-  --erp-danger-text: #dc2626;
+  --erp-danger-text: #b42318;
   --erp-danger-solid: #dc2626;
   --erp-danger-hover: #b91c1c;
   --erp-danger-bg: #fef2f2;
@@ -89,8 +94,8 @@
   --erp-info-solid: #0284c7;
   --erp-info-bg: #f0f9ff;
   --erp-info-border: #bae6fd;
-  --erp-neutral-text: #52525b;
-  --erp-neutral-bg: #f4f4f5;
+  --erp-neutral-text: #4f4a3f;
+  --erp-neutral-bg: #f2eee5;
 
   /* Legacy named hues — mapped onto the calm status palette */
   --erp-teal: #059669;
@@ -99,32 +104,32 @@
   --erp-amber-muted: #fffbeb;
   --erp-rose: #dc2626;
   --erp-rose-muted: #fef2f2;
-  --erp-violet: #4f46e5;
+  --erp-violet: #735b29;
   --erp-trend-up: #059669;
 
   /* Chrome */
   --erp-sidebar-bg: #ffffff;
-  --erp-sidebar-hover: #f4f4f5;
+  --erp-sidebar-hover: #f2eee5;
   --erp-header-bg: #ffffff;
-  --erp-sidebar-border: #e7e7ea;
-  --erp-header-border: #e7e7ea;
-  --erp-sidebar-text-primary: #18181b;
-  --erp-sidebar-text-secondary: #3f3f46;
-  --erp-sidebar-text-muted: #71717a;
+  --erp-sidebar-border: #e4dccb;
+  --erp-header-border: #e4dccb;
+  --erp-sidebar-text-primary: #161616;
+  --erp-sidebar-text-secondary: #3d3a33;
+  --erp-sidebar-text-muted: #676154;
   --erp-sidebar-glass: transparent;
   --erp-sidebar-glass-elevated: transparent;
   --erp-sidebar-glass-border: transparent;
 
-  --erp-thead-bg: #fafafa;
-  --erp-row-hover: #f4f4f5;
-  --erp-overlay: rgb(9 9 11 / 0.5);
+  --erp-thead-bg: #fbf9f4;
+  --erp-row-hover: #f2eee5;
+  --erp-overlay: rgb(11 13 16 / 0.55);
 
   /* Elevation */
-  --erp-shadow-card: 0 1px 2px rgb(16 24 40 / 0.04), 0 1px 3px rgb(16 24 40 / 0.06);
+  --erp-shadow-card: 0 1px 3px rgb(11 13 16 / 0.08);
   --erp-shadow-popover: 0 12px 32px rgb(16 24 40 / 0.12), 0 2px 6px rgb(16 24 40 / 0.06);
   --erp-shadow: var(--erp-shadow-card);
-  --erp-focus-ring: 0 0 0 3px rgb(79 70 229 / 0.25);
-  --erp-search-glow: rgb(79 70 229 / 0.25);
+  --erp-focus-ring: 0 0 0 3px rgb(115 91 41 / 0.65);
+  --erp-search-glow: rgb(168 139 74 / 0.3);
   --erp-nav-glow: transparent;
 
   /* Retired effects (kept as no-ops) */
@@ -134,17 +139,17 @@
   --erp-glow-3: transparent;
   --erp-sidebar-neu-bg: #ffffff;
   --erp-sidebar-neu-light: #ffffff;
-  --erp-sidebar-neu-dark: #e7e7ea;
-  --erp-main-neu-bg: #f7f7f8;
+  --erp-sidebar-neu-dark: #e4dccb;
+  --erp-main-neu-bg: #f8f5ee;
   --erp-main-neu-light: #ffffff;
-  --erp-main-neu-dark: #e7e7ea;
+  --erp-main-neu-dark: #e4dccb;
 
   /* Icons for CSS masks */
   --erp-ico-info: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 16v-4.5M12 8h.01'/%3E%3C/svg%3E");
   --erp-ico-success: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='m8.5 12 2.5 2.5 4.5-5'/%3E%3C/svg%3E");
   --erp-ico-error: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10.3 3.9 2.4 17.5A2 2 0 0 0 4.1 20.5h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z'/%3E%3Cpath d='M12 9v4M12 17h.01'/%3E%3C/svg%3E");
   --erp-ico-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
-  --erp-ico-search: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a1a1aa' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20.5 20.5-4.5-4.5'/%3E%3C/svg%3E");
+  --erp-ico-search: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237a7365' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20.5 20.5-4.5-4.5'/%3E%3C/svg%3E");
 }
 
 [data-theme='classic-dark'],
@@ -153,91 +158,92 @@
   --erp-mode: dark;
   --erp-color-scheme: dark;
 
-  --erp-brand-50: rgb(129 140 248 / 0.14);
-  --erp-brand-100: rgb(129 140 248 / 0.24);
-  --erp-brand-600: #818cf8;
-  --erp-brand-700: #a5b4fc;
-  --erp-accent: #818cf8;
-  --erp-accent-hover: #a5b4fc;
-  --erp-accent-muted: rgb(129 140 248 / 0.14);
-  --erp-on-accent: #ffffff;
-  --erp-btn-primary-bg: #6366f1;
-  --erp-btn-primary-hover: #4f46e5;
+  --erp-brand-50: rgb(168 139 74 / 0.16);
+  --erp-brand-100: rgb(168 139 74 / 0.28);
+  --erp-brand-600: #a88b4a;
+  --erp-brand-700: #c4ad78;
+  --erp-accent: #c4ad78;
+  --erp-accent-hover: #f2eee5;
+  --erp-accent-muted: rgb(168 139 74 / 0.16);
+  --erp-on-accent: #0b0d10;
+  --erp-btn-primary-bg: #a88b4a;
+  --erp-btn-primary-hover: #c4ad78;
 
-  --erp-bg: #0b0b0f;
-  --erp-surface: #131318;
-  --erp-surface-muted: #17171d;
-  --erp-surface-hover: #1d1d24;
-  --erp-surface-alt: #17171d;
-  --erp-glass: #131318;
-  --erp-glass-elevated: #17171d;
-  --erp-input-bg: #0f0f13;
+  --erp-bg: #0b0d10;
+  --erp-surface: #161616;
+  --erp-surface-muted: #1b1a18;
+  --erp-surface-hover: #232019;
+  --erp-surface-alt: #1b1a18;
+  --erp-glass: #161616;
+  --erp-glass-elevated: #1b1a18;
+  --erp-input-bg: #161616;
 
-  --erp-border: #26262e;
-  --erp-border-strong: #34343e;
-  --erp-divider: #1f1f26;
+  --erp-border: #3d3424;
+  --erp-border-strong: #857044;
+  --erp-divider: #2c271d;
 
-  --erp-text-primary: #f4f4f5;
-  --erp-text-secondary: #d4d4d8;
-  --erp-text-muted: #a1a1aa;
-  --erp-text-faint: #71717a;
+  --erp-text-primary: #f2eee5;
+  --erp-text-secondary: #d8d3c8;
+  --erp-text-muted: #b5b0a6;
+  --erp-text-faint: #958f83;
 
-  --erp-success-text: #34d399;
-  --erp-success-solid: #10b981;
-  --erp-success-bg: rgb(52 211 153 / 0.14);
-  --erp-success-border: rgb(52 211 153 / 0.3);
-  --erp-warning-text: #fbbf24;
-  --erp-warning-solid: #f59e0b;
-  --erp-warning-bg: rgb(251 191 36 / 0.14);
-  --erp-warning-border: rgb(251 191 36 / 0.3);
-  --erp-danger-text: #f87171;
-  --erp-danger-solid: #dc2626;
-  --erp-danger-hover: #ef4444;
-  --erp-danger-bg: rgb(248 113 113 / 0.14);
-  --erp-danger-border: rgb(248 113 113 / 0.3);
-  --erp-info-text: #38bdf8;
-  --erp-info-solid: #0ea5e9;
-  --erp-info-bg: rgb(56 189 248 / 0.14);
-  --erp-info-border: rgb(56 189 248 / 0.3);
-  --erp-neutral-text: #d4d4d8;
-  --erp-neutral-bg: rgb(161 161 170 / 0.14);
+  --erp-success-text: #86d19a;
+  --erp-success-solid: #4f9f66;
+  --erp-success-bg: rgb(134 209 154 / 0.13);
+  --erp-success-border: rgb(134 209 154 / 0.35);
+  --erp-warning-text: #f2c879;
+  --erp-warning-solid: #c9973d;
+  --erp-warning-bg: rgb(242 200 121 / 0.13);
+  --erp-warning-border: rgb(242 200 121 / 0.35);
+  --erp-danger-text: #ff9b91;
+  --erp-danger-solid: #b83a30;
+  --erp-danger-hover: #a03128;
+  --erp-danger-bg: rgb(255 155 145 / 0.13);
+  --erp-danger-border: rgb(255 155 145 / 0.35);
+  --erp-info-text: #91b9f8;
+  --erp-info-solid: #5b8fdc;
+  --erp-info-bg: rgb(145 185 248 / 0.13);
+  --erp-info-border: rgb(145 185 248 / 0.35);
+  --erp-neutral-text: #d8d3c8;
+  --erp-neutral-bg: rgb(181 176 166 / 0.14);
 
-  --erp-teal: #34d399;
-  --erp-teal-muted: rgb(52 211 153 / 0.14);
-  --erp-amber: #fbbf24;
-  --erp-amber-muted: rgb(251 191 36 / 0.14);
-  --erp-rose: #f87171;
-  --erp-rose-muted: rgb(248 113 113 / 0.14);
-  --erp-violet: #818cf8;
-  --erp-trend-up: #34d399;
+  --erp-teal: #86d19a;
+  --erp-teal-muted: rgb(134 209 154 / 0.13);
+  --erp-amber: #f2c879;
+  --erp-amber-muted: rgb(242 200 121 / 0.13);
+  --erp-rose: #ff9b91;
+  --erp-rose-muted: rgb(255 155 145 / 0.13);
+  --erp-violet: #c4ad78;
+  --erp-trend-up: #86d19a;
 
-  --erp-sidebar-bg: #0f0f13;
-  --erp-sidebar-hover: #1d1d24;
-  --erp-header-bg: #0f0f13;
-  --erp-sidebar-border: #26262e;
-  --erp-header-border: #26262e;
-  --erp-sidebar-text-primary: #f4f4f5;
-  --erp-sidebar-text-secondary: #d4d4d8;
-  --erp-sidebar-text-muted: #a1a1aa;
+  --erp-sidebar-bg: #0f1013;
+  --erp-sidebar-hover: #232019;
+  --erp-header-bg: #0b0d10;
+  --erp-sidebar-border: #3d3424;
+  --erp-header-border: #3d3424;
+  --erp-sidebar-text-primary: #f2eee5;
+  --erp-sidebar-text-secondary: #d8d3c8;
+  --erp-sidebar-text-muted: #b5b0a6;
 
-  --erp-thead-bg: #17171d;
-  --erp-row-hover: #1a1a21;
+  --erp-thead-bg: #1b1a18;
+  --erp-row-hover: #1f1d18;
   --erp-overlay: rgb(0 0 0 / 0.6);
 
-  --erp-shadow-card: 0 1px 2px rgb(0 0 0 / 0.3);
-  --erp-shadow-popover: 0 16px 40px rgb(0 0 0 / 0.55), 0 0 0 1px rgb(255 255 255 / 0.04);
+  --erp-shadow-card: 0 4px 16px rgb(0 0 0 / 0.2);
+  --erp-shadow-popover: 0 16px 40px rgb(0 0 0 / 0.55);
   --erp-shadow: var(--erp-shadow-card);
-  --erp-focus-ring: 0 0 0 3px rgb(129 140 248 / 0.3);
-  --erp-search-glow: rgb(129 140 248 / 0.3);
+  --erp-focus-ring: 0 0 0 3px rgb(196 173 120 / 0.6);
+  --erp-search-glow: rgb(168 139 74 / 0.3);
 
-  --erp-sidebar-neu-bg: #0f0f13;
-  --erp-sidebar-neu-light: #17171d;
+  --erp-sidebar-neu-bg: #0f1013;
+  --erp-sidebar-neu-light: #1b1a18;
   --erp-sidebar-neu-dark: #000000;
-  --erp-main-neu-bg: #0b0b0f;
-  --erp-main-neu-light: #17171d;
+  --erp-main-neu-bg: #0b0d10;
+  --erp-main-neu-light: #1b1a18;
   --erp-main-neu-dark: #000000;
 
-  --erp-ico-search: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2371717a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20.5 20.5-4.5-4.5'/%3E%3C/svg%3E");
+  --erp-ico-search: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23958f83' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20.5 20.5-4.5-4.5'/%3E%3C/svg%3E");
+  --erp-heading: #a88b4a;
 }
 
 .erp-theme {
@@ -278,7 +284,7 @@
 
 .erp-serif {
   font-family: var(--erp-font-display);
-  font-weight: 400;
+  font-weight: 700;
   letter-spacing: 0;
 }
 
@@ -1084,7 +1090,7 @@ img.erp-avatar {
 .erp-theme :where(textarea),
 .erp-theme :where(select) {
   border-radius: var(--erp-radius-md);
-  border: 1px solid var(--erp-border);
+  border: 1px solid var(--erp-border-strong);
   background-color: var(--erp-input-bg);
   color: var(--erp-text-primary);
   padding: 0 0.75rem;
@@ -1910,11 +1916,12 @@ input[type='search'].erp-input {
 
 .erp-page-title {
   margin: 0;
-  font-size: var(--erp-font-lg);
+  font-family: var(--erp-font-heading);
+  font-size: var(--erp-font-xl);
   font-weight: 600;
   line-height: 1.3;
   letter-spacing: -0.01em;
-  color: var(--erp-text-primary);
+  color: var(--erp-heading);
 }
 
 .erp-page-title-row {

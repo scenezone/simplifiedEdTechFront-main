@@ -6,6 +6,7 @@ import TutorLayout from './layouts/TutorLayout';
 import ParentLayout from './layouts/ParentLayout';
 import AdminLayout from './layouts/AdminLayout';
 import LoginPage from './pages/auth/LoginPage';
+import HomePage from './pages/public/HomePage';
 import AboutPage from './pages/public/AboutPage';
 import ContactPage from './pages/public/ContactPage';
 import ProfilePage from './pages/shared/ProfilePage';
@@ -74,10 +75,11 @@ import SupportPage from './pages/shared/SupportPage';
 import ClassPadPage from './pages/shared/ClassPadPage';
 import NotFoundPage from './pages/shared/NotFoundPage';
 
-function HomeRedirect() {
+/** Visitors get the public home page; signed-in people go straight to their dashboard. */
+function HomeRoute() {
   const { user, loading, homePath } = useAuth();
   if (loading) return <div className="empty">Loading…</div>;
-  if (!user) return <Navigate to="/login" replace />;
+  if (!user) return <HomePage />;
   return <Navigate to={homePath} replace />;
 }
 
@@ -88,7 +90,7 @@ export default function App() {
       <Route path="/about" element={<AboutPage />} />
       <Route path="/contact" element={<ContactPage />} />
       <Route path="/pad/:token" element={<ClassPadPage />} />
-      <Route path="/" element={<HomeRedirect />} />
+      <Route path="/" element={<HomeRoute />} />
 
       <Route element={<ProtectedRoute roles={['student']} />}>
         <Route path="/student" element={<StudentLayout />}>

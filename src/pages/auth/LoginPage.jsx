@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState } from 'react';
-import { Navigate, useLocation, useSearchParams } from 'react-router-dom';
+import { Link, Navigate, useLocation, useSearchParams } from 'react-router-dom';
 import { homePathFor, pathBelongsToRole, useAuth } from '../../context/AuthContext';
 import { ErpButton, ErpThemePicker } from '../../components/erp';
 import { Icon } from '../../components/Icon';
@@ -18,7 +18,7 @@ const ROLES = [
 ];
 
 const VALUE_POINTS = [
-  { icon: 'graduation-cap', text: 'Vetted IB tutors for every Diploma subject, online or in person.' },
+  { icon: 'graduation-cap', text: 'Expert tutors for IB, AP, A-Level and more, online or in person.' },
   { icon: 'calendar', text: 'Bookings, homework and progress in one calm, shared timeline.' },
   { icon: 'shield-check', text: 'Transparent payments and wallets for students and parents.' },
 ];
@@ -483,7 +483,7 @@ export default function LoginPage() {
   return (
     <div className="login-page">
       <aside className="login-hero" aria-label="About Simplified Learning">
-        <div className="login-hero-top">
+        <Link className="login-hero-top" to="/">
           <span className="login-logo login-logo-img" aria-hidden="true">
             <img src={BUSINESS.logoUrl} alt="" />
           </span>
@@ -491,11 +491,11 @@ export default function LoginPage() {
             {BUSINESS.legalName}
             <span className="login-wordmark-tagline">{BUSINESS.brandName}</span>
           </span>
-        </div>
+        </Link>
         <LoginScene3D />
         <div className="login-hero-body">
-          <p className="eyebrow">IB Diploma Programme</p>
-          <h1 className="login-headline">Personal IB tutoring, beautifully organised.</h1>
+          <p className="eyebrow">Learning without boundaries</p>
+          <h1 className="login-headline">Timeless elegance. Limitless learning.</h1>
           <ul className="login-points">
             {VALUE_POINTS.map((p) => (
               <li key={p.icon}>

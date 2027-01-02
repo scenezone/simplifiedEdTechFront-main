@@ -21,11 +21,21 @@ const links = [
   { to: '/student/profile', label: 'Profile', icon: 'user', group: 'Account' },
 ];
 
+// Main sections from the brand guide; the other pages stay one click away under "More".
+const primaryNav = [
+  { to: '/student', label: 'Home' },
+  { to: '/student/tutors', label: 'Explore' },
+  { to: '/student/bookings', label: 'Bookings' },
+  { to: '/student/resources', label: 'Resources' },
+  { to: '/student/messages', label: 'Messages' },
+  { to: '/student/progress', label: 'My Learning' },
+];
+
 const phoneNav = [
   { to: '/student', label: 'Home', end: true, icon: 'home' },
+  { to: '/student/tutors', label: 'Explore', icon: 'search' },
   { to: '/student/bookings', label: 'Bookings', icon: 'calendar' },
-  { to: '/student/homework', label: 'Homework', icon: 'clipboard-check' },
-  { to: '/student/messages', label: 'Messages', icon: 'message-square' },
+  { to: '/student/messages', label: 'Chat', icon: 'message-square' },
 ];
 
 /** Body class so portalled UI (modals, drawers, select menus) also picks up the Bento theme. */
@@ -41,6 +51,7 @@ export default function StudentLayout() {
     <AppShell
       title="Student"
       links={links}
+      primaryNav={primaryNav}
       phoneNav={phoneNav}
       className="erp-theme-bento"
       dense

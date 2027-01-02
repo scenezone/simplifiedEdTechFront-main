@@ -495,7 +495,7 @@ export default function StudentTutorDetail({ studentUserId, childName = '', paym
               </div>
               <div className="st-profile-fact">
                 <dt>Experience</dt>
-                <dd>{p.experienceYears || 0} years</dd>
+                <dd>{p.experienceYears > 0 ? `${p.experienceYears} years` : '—'}</dd>
               </div>
               <div className="st-profile-fact">
                 <dt>Subjects</dt>
@@ -522,7 +522,7 @@ export default function StudentTutorDetail({ studentUserId, childName = '', paym
                   <dt>Languages</dt>
                   <dd>{(p.languages || []).join(', ') || '—'}</dd>
                   <dt>Experience</dt>
-                  <dd>{p.experienceYears || 0} years</dd>
+                  <dd>{p.experienceYears > 0 ? `${p.experienceYears} years` : '—'}</dd>
                   <dt>Time zone</dt>
                   <dd>
                     {u.timezone || '—'}

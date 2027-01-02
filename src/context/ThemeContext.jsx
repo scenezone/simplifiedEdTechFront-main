@@ -1,18 +1,10 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
-import { DARK_THEME, LIGHT_THEME, buildVars, remapLegacyTheme } from '../themes/themeBuilders';
+import { DARK_THEME, LIGHT_THEME, buildVars } from '../themes/themeBuilders';
 
 const ThemeContext = createContext(null);
 
-const THEME_KEY = 'erp-theme';
-const MODE_KEY = 'erp-mode';
-
-function prefersDark() {
-  try {
-    return window.matchMedia('(prefers-color-scheme: dark)').matches;
-  } catch {
-    return false;
-  }
-}
+// The brand look is dark. Older keys were saved on every visit without anyone choosing, so they are not read.
+const MODE_KEY = 'scholaris-mode';
 
 function themeForMode(mode) {
   return mode === 'dark' ? DARK_THEME : LIGHT_THEME;
@@ -35,13 +27,10 @@ function readStoredMode() {
   try {
     const mode = localStorage.getItem(MODE_KEY);
     if (mode === 'light' || mode === 'dark') return mode;
-
-    const stored = localStorage.getItem(THEME_KEY) || localStorage.getItem('ibdp_slate_theme');
-    if (stored) return buildVars(remapLegacyTheme(stored)).mode;
   } catch {
     /* ignore */
   }
-  return prefersDark() ? 'dark' : 'light';
+  return 'dark';
 }
 
 export function ThemeProvider({ children }) {
@@ -55,9 +44,7 @@ export function ThemeProvider({ children }) {
     root.setAttribute('data-erp-mode', builtMode);
     root.style.colorScheme = builtMode;
     try {
-      localStorage.setItem(THEME_KEY, themeId);
       localStorage.setItem(MODE_KEY, builtMode);
-      localStorage.removeItem('ibdp_slate_theme');
     } catch {
       /* ignore */
     }

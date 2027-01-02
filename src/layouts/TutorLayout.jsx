@@ -24,6 +24,14 @@ const baseLinks = [
   { to: '/tutor/profile', label: 'Profile', icon: 'user', group: 'Account' },
 ];
 
+const primaryNav = [
+  { to: '/tutor', label: 'Dashboard' },
+  { to: '/tutor/availability', label: 'Availability' },
+  { to: '/tutor/bookings', label: 'Sessions' },
+  { to: '/tutor/resources', label: 'Resources' },
+  { to: '/tutor/earnings', label: 'Earnings' },
+];
+
 const phoneNav = [
   { to: '/tutor', label: 'Home', end: true, icon: 'home' },
   { to: '/tutor/bookings', label: 'Bookings', icon: 'calendar' },
@@ -48,5 +56,5 @@ export default function TutorLayout() {
     link.to === '/tutor/homework' && toGrade > 0 ? { ...link, badge: toGrade } : link
   );
 
-  return <AppShell title="Tutor" links={links} phoneNav={phoneNav} dense />;
+  return <AppShell title="Tutor" links={links} primaryNav={primaryNav} phoneNav={phoneNav} dense />;
 }

@@ -630,7 +630,7 @@ export default function StudentTutors({ profileBase = '/student/tutors', student
                         <Link to={profileTo}>{tutorRef(u)}</Link>
                       </h3>
                       <p className="st-tutor-sub" title={[p.qualifications, p.university].filter(Boolean).join(' · ')}>
-                        {[p.qualifications, p.university].filter(Boolean).join(' · ') || 'IB tutor'}
+                        {[p.qualifications, p.university].filter(Boolean).join(' · ') || 'Tutor'}
                       </p>
                     </div>
                     <FavButton
@@ -658,10 +658,12 @@ export default function StudentTutors({ profileBase = '/student/tutors', student
 
                   <div className="st-tutor-facts">
                     <Rating value={p.ratingAvg} count={p.ratingCount || 0} />
-                    <span>
-                      <Icon name="award" size={14} />
-                      {p.experienceYears || 0} yrs
-                    </span>
+                    {p.experienceYears > 0 ? (
+                      <span>
+                        <Icon name="award" size={14} />
+                        {p.experienceYears} yrs
+                      </span>
+                    ) : null}
                     {u.country || u.timezone ? (
                       <span>
                         <Icon name="globe" size={14} />

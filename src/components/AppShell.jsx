@@ -372,32 +372,6 @@ function groupLinks(links) {
   return groups;
 }
 
-const COLLAPSE_KEY = 'erp-sidebar-collapsed';
-const WIDE_QUERY = '(min-width: 1025px)';
-
-function readCollapsed() {
-  try {
-    return localStorage.getItem(COLLAPSE_KEY) === '1';
-  } catch {
-    return false;
-  }
-}
-
-function useMatches(query) {
-  const [matches, setMatches] = useState(() =>
-    typeof window !== 'undefined' && window.matchMedia ? window.matchMedia(query).matches : true
-  );
-  useEffect(() => {
-    if (!window.matchMedia) return undefined;
-    const mq = window.matchMedia(query);
-    const onChange = () => setMatches(mq.matches);
-    onChange();
-    mq.addEventListener('change', onChange);
-    return () => mq.removeEventListener('change', onChange);
-  }, [query]);
-  return matches;
-}
-
 function NavItem({ link, onNavigate }) {
   return (
     <NavLink
@@ -414,9 +388,83 @@ function NavItem({ link, onNavigate }) {
   );
 }
 
+const isOn = (pathname, link) =>
+  link.end ? pathname === link.to : pathname === link.to || pathname.startsWith(`${link.to}/`);
+
+/** Desktop navigation: the main sections in the header, everything else under "More". */
+function TopNav({ title, primary, groups }) {
+  const { pathname } = useLocation();
+  const [open, setOpen] = useState(false);
+  const ref = useRef(null);
+
+  useEffect(() => {
+    setOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!open) return undefined;
+    const onDoc = (e) => {
+      if (!ref.current?.contains(e.target)) setOpen(false);
+    };
+    const onKey = (e) => {
+      if (e.key === 'Escape') setOpen(false);
+    };
+    document.addEventListener('mousedown', onDoc);
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('mousedown', onDoc);
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [open]);
+
+  const items = groups.flatMap((g) => g.items);
+  const current = items.find((item) => isOn(pathname, item));
+  return (
+    <nav className="erp-topnav" aria-label={`${title} navigation`}>
+      {primary.map((link) => (
+        <NavLink
+          key={link.to}
+          to={link.to}
+          end={link.end}
+          className={({ isActive }) => `erp-topnav-link${isActive ? ' is-active' : ''}`}
+        >
+          {link.label}
+          {link.badge ? <span className="erp-nav-badge">{link.badge}</span> : null}
+        </NavLink>
+      ))}
+      {items.length ? (
+        <div className="erp-topnav-more" ref={ref}>
+          <button
+            type="button"
+            className={`erp-topnav-link${current ? ' is-active' : ''}`}
+            aria-expanded={open}
+            onClick={() => setOpen((o) => !o)}
+          >
+            More
+            <Icon name="chevron-down" size={16} />
+          </button>
+          {open ? (
+            <div className="erp-topnav-pop">
+              {groups.map((group) => (
+                <div key={group.label} className="erp-nav-group">
+                  <p className="erp-nav-group-label">{group.label}</p>
+                  {group.items.map((link) => (
+                    <NavItem key={link.to} link={link} onNavigate={() => setOpen(false)} />
+                  ))}
+                </div>
+              ))}
+            </div>
+          ) : null}
+        </div>
+      ) : null}
+    </nav>
+  );
+}
+
 /**
  * Role workspace shell.
  * links: [{ to, label, end?, icon?, group?, badge? }] — grouped in the sidebar by `group`.
+ * primaryNav: the main sections shown in the desktop header; the rest go under "More" there.
  * phoneNav: up to 4 links for the phone bottom bar (≤900px); the rest go in "More".
  * moreGroups: optional explicit "More" sheet groups (defaults to sidebar groups minus phoneNav).
  */
@@ -424,6 +472,7 @@ export default function AppShell({
   title,
   links,
   dense = false,
+  primaryNav = [],
   phoneNav,
   moreGroups,
   brandName = BUSINESS.legalName,
@@ -441,27 +490,8 @@ export default function AppShell({
   const phone = useIsPhone();
   const [navOpen, setNavOpen] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
-  const [collapsed, setCollapsed] = useState(readCollapsed);
-  const wide = useMatches(WIDE_QUERY);
   const showPhoneChrome = phone && phoneNav?.length;
-  const railCollapsed = wide && collapsed;
 
-  // Desktop: the hamburger collapses the sidebar to an icon rail. Smaller screens: it opens the drawer.
-  const toggleNav = () => {
-    if (wide) {
-      setCollapsed((c) => {
-        const next = !c;
-        try {
-          localStorage.setItem(COLLAPSE_KEY, next ? '1' : '0');
-        } catch {
-          /* storage unavailable */
-        }
-        return next;
-      });
-    } else {
-      setNavOpen((o) => !o);
-    }
-  };
   const userId = user?._id || user?.id;
   const [dismissed, setDismissed] = useState(() => readDismissed(userId));
   const home = homePathFor(user?.role);
@@ -502,6 +532,11 @@ export default function AppShell({
   const groups = groupLinks(navLinks);
   const iconFor = (to) => links.find((l) => l.to === to)?.icon;
   const bottomLinks = (phoneNav || []).map((l) => withBadge({ icon: iconFor(l.to), ...l }));
+  const primaryLinks = primaryNav.map((l) => withBadge({ ...links.find((x) => x.to === l.to), ...l }));
+  const primarySet = new Set(primaryNav.map((l) => l.to));
+  const menuGroups = groups
+    .map((g) => ({ label: g.label || 'Menu', items: g.items.filter((i) => !primarySet.has(i.to)) }))
+    .filter((g) => g.items.length);
   const phoneSet = new Set((phoneNav || []).map((l) => l.to));
   const sheetGroups = (
     moreGroups ||
@@ -534,7 +569,7 @@ export default function AppShell({
     <div
       className={`erp-shell erp-shell-with-sidebar${dense ? ' erp-dense' : ''}${
         navOpen ? ' nav-open' : ''
-      }${railCollapsed ? ' sidebar-collapsed' : ''}${showPhoneChrome ? ' erp-shell-phone' : ''}${className ? ` ${className}` : ''}`}
+      }${showPhoneChrome ? ' erp-shell-phone' : ''}${className ? ` ${className}` : ''}`}
     >
       <aside
           id="erp-sidebar"
@@ -596,16 +631,15 @@ export default function AppShell({
             <button
               type="button"
               className="erp-icon-btn erp-menu-btn"
-              aria-label={wide ? (collapsed ? 'Expand sidebar' : 'Collapse sidebar') : 'Open menu'}
-              title={wide ? (collapsed ? 'Expand sidebar' : 'Collapse sidebar') : 'Menu'}
+              aria-label="Open menu"
+              title="Menu"
               aria-controls="erp-sidebar"
-              aria-expanded={wide ? !collapsed : navOpen}
-              onClick={toggleNav}
+              aria-expanded={navOpen}
+              onClick={() => setNavOpen((o) => !o)}
             >
               <Icon name="menu" size={20} />
             </button>
-            {/* Brand in the header: shown wherever the sidebar brand is not visible. */}
-            <div className="erp-header-brand">
+            <Link className="erp-header-brand" to={home}>
               <span className="erp-brand-mark erp-brand-mark-sm erp-brand-mark-logo" aria-hidden="true">
                 <img src={BUSINESS.logoUrl} alt="" />
               </span>
@@ -613,8 +647,9 @@ export default function AppShell({
                 <strong>{brandName}</strong>
                 <span>{brandTagline}</span>
               </span>
-            </div>
-            <h1 className="erp-topbar-title">{activeLabel}</h1>
+            </Link>
+            <p className="erp-topbar-title">{activeLabel}</p>
+            <TopNav title={title} primary={primaryLinks} groups={menuGroups} />
           </div>
           <div className="erp-header-actions">
             <ChildSwitcher />
@@ -659,6 +694,7 @@ export default function AppShell({
               </div>
             </div>
           )}
+          <h1 className="erp-page-h1">{activeLabel}</h1>
           <Outlet />
           <BusinessFooter />
         </main>

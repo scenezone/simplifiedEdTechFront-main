@@ -1,0 +1,131 @@
+/* ── Header and buttons shared by the public pages ── */
+
+.pub-header,
+.pub-brand,
+.pub-nav,
+.pub-actions {
+  display: flex;
+  align-items: center;
+}
+
+.pub-header {
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
+  padding: 16px 0;
+}
+
+.pub-brand {
+  gap: 12px;
+  color: var(--erp-text-primary);
+}
+
+.pub-brand img {
+  border-radius: 8px;
+}
+
+.pub-brand strong,
+.pub-brand small {
+  display: block;
+}
+
+.pub-brand strong {
+  font: 700 18px/1.25 var(--erp-font-heading);
+}
+
+.pub-brand small {
+  font: 600 14px/1.25 var(--erp-font-brand);
+  letter-spacing: 0.08em;
+  color: var(--erp-accent);
+}
+
+.pub-nav {
+  gap: 4px 24px;
+}
+
+.pub-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--erp-accent);
+  font-size: 15px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.pub-nav a:hover {
+  color: var(--erp-text-primary);
+}
+
+.pub-nav a.is-active {
+  box-shadow: inset 0 -2px 0 var(--erp-brand-600);
+}
+
+.pub-actions {
+  gap: 12px;
+}
+
+.pub-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 20px;
+  border: 1px solid var(--erp-brand-600);
+  border-radius: var(--erp-radius-md);
+  font-size: 16px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition:
+    background-color var(--erp-motion),
+    color var(--erp-motion);
+}
+
+.pub-btn-primary,
+.pub-btn-primary:hover {
+  background: var(--erp-btn-primary-bg);
+  color: var(--erp-on-accent);
+}
+
+.pub-btn-primary:hover {
+  background: var(--erp-btn-primary-hover);
+}
+
+.pub-btn-outline {
+  color: var(--erp-accent);
+}
+
+.pub-btn-outline:hover {
+  background: var(--erp-accent-muted);
+  color: var(--erp-text-primary);
+}
+
+.pub-actions .pub-btn {
+  min-height: 44px;
+  font-size: 15px;
+}
+
+/* Below desktop the links take their own row and wrap, so none is hidden. */
+@media (max-width: 1023px) {
+  .pub-nav {
+    order: 3;
+    flex: 1 1 100%;
+    flex-wrap: wrap;
+    gap: 0 20px;
+  }
+}
+
+@media (max-width: 639px) {
+  .pub-nav {
+    gap: 0 18px;
+  }
+
+  .pub-nav a {
+    font-size: 14px;
+  }
+
+  .pub-brand strong {
+    font-size: 16px;
+  }
+}

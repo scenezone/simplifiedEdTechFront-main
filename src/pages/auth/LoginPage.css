@@ -17,12 +17,12 @@
   gap: 2rem;
   padding: clamp(2rem, 4vw, 3.5rem);
   min-height: 100vh;
-  color: #e0e7ff;
-  background-color: #1e1b4b;
+  color: #f2eee5;
+  background-color: #0b0d10;
   background-image:
-    radial-gradient(rgb(255 255 255 / 0.09) 1px, transparent 1px),
-    radial-gradient(120% 80% at 100% 0%, rgb(99 102 241 / 0.45) 0%, transparent 55%),
-    radial-gradient(90% 70% at 0% 100%, rgb(67 56 202 / 0.55) 0%, transparent 60%);
+    radial-gradient(rgb(196 173 120 / 0.08) 1px, transparent 1px),
+    radial-gradient(120% 80% at 100% 0%, rgb(168 139 74 / 0.24) 0%, transparent 55%),
+    radial-gradient(90% 70% at 0% 100%, rgb(89 73 44 / 0.4) 0%, transparent 60%);
   background-size: 22px 22px, 100% 100%, 100% 100%;
 }
 
@@ -53,8 +53,8 @@
   border-radius: var(--erp-radius-md);
   display: grid;
   place-items: center;
-  background: #ffffff;
-  color: #4338ca;
+  background: #161616;
+  color: #c4ad78;
   flex: 0 0 auto;
 }
 
@@ -63,7 +63,7 @@
   height: 28px;
   border-radius: 7px;
   background: var(--erp-btn-primary-bg);
-  color: #ffffff;
+  color: var(--erp-on-accent);
 }
 
 .login-logo.login-logo-img {
@@ -97,8 +97,9 @@
 .login-wordmark-tagline {
   font-size: var(--erp-font-xs);
   font-weight: 600;
-  letter-spacing: 0.02em;
-  opacity: 0.75;
+  font-family: var(--erp-font-brand);
+  letter-spacing: 0.08em;
+  color: var(--erp-accent);
 }
 
 .login-hero-body {
@@ -113,17 +114,17 @@
   font-weight: 500;
   letter-spacing: 0;
   text-transform: none;
-  color: #a5b4fc;
+  color: #c4ad78;
 }
 
 .login-headline {
   margin: 0 0 2rem;
   font-family: var(--erp-font-display);
-  font-weight: 400;
-  font-size: clamp(36px, 4.4vw, 56px);
+  font-weight: 700;
+  font-size: clamp(40px, 4.4vw, 56px);
   line-height: 1.05;
   letter-spacing: -0.01em;
-  color: #ffffff;
+  color: #a88b4a;
 }
 
 .login-points {
@@ -140,7 +141,7 @@
   gap: 0.75rem;
   font-size: var(--erp-font-base);
   line-height: 1.5;
-  color: #c7d2fe;
+  color: #f2eee5;
 }
 
 .login-point-icon {
@@ -152,8 +153,8 @@
   flex: 0 0 auto;
   margin-top: -2px;
   background: rgb(255 255 255 / 0.08);
-  border: 1px solid rgb(255 255 255 / 0.1);
-  color: #ffffff;
+  border: 1px solid #59492c;
+  color: #c4ad78;
 }
 
 .login-hero-foot {
@@ -161,7 +162,7 @@
   z-index: 1;
   margin: 0;
   font-size: var(--erp-font-sm);
-  color: #a5b4fc;
+  color: #b5b0a6;
 }
 
 /* Auth column */
@@ -224,8 +225,10 @@
   margin-bottom: 1.125rem;
 }
 
-.login-card .erp-input {
-  min-height: 40px;
+.login-card .erp-input,
+.login-card .erp-btn-primary,
+.login-card .erp-btn-secondary {
+  min-height: 48px;
 }
 
 /* Role segmented control */
@@ -240,7 +243,7 @@
 }
 
 .role-chip {
-  min-height: 32px;
+  min-height: 44px;
   border: 0;
   border-radius: var(--erp-radius-sm);
   background: transparent;
@@ -273,7 +276,7 @@
 }
 
 .login-tabs .role-chip {
-  min-height: 38px;
+  min-height: 44px;
   font-size: var(--erp-font-base);
 }
 

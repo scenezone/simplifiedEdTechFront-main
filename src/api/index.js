@@ -22,6 +22,8 @@ export const searchTutors = (params = {}) => {
   ).toString();
   return apiGet(`/api/tutors${q ? `?${q}` : ''}`);
 };
+/** Public tutor cards for the home page; works without signing in. */
+export const listShowcaseTutors = () => apiGet('/api/tutors/showcase');
 export const getTutor = (id) => apiGet(`/api/tutors/${id}`);
 export const addFavoriteTutor = (id) => apiPost(`/api/tutors/${id}/favorite`, {});
 export const removeFavoriteTutor = (id) => apiDelete(`/api/tutors/${id}/favorite`);

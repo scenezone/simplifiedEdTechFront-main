@@ -20,6 +20,14 @@ const LINKS = [
   { to: '/admin/profile', label: 'Profile', icon: 'user', group: 'System' },
 ];
 
+const PRIMARY = [
+  { to: '/admin', label: 'Overview' },
+  { to: '/admin/users', label: 'Users' },
+  { to: '/admin/verifications', label: 'Verification' },
+  { to: '/admin/bookings', label: 'Bookings' },
+  { to: '/admin/payments', label: 'Transactions' },
+];
+
 /** Admin console — same shell as the role workspaces, compact tables, no notifications. */
 export default function AdminShell() {
   return (
@@ -27,6 +35,7 @@ export default function AdminShell() {
       title="Admin"
       roleLabel="Administration"
       links={LINKS}
+      primaryNav={PRIMARY}
       className="erp-admin"
       notificationsPath={null}
       showOnboarding={false}

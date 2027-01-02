@@ -145,7 +145,7 @@
 
 .sp-nav-item.is-active .sp-nav-num {
   border-color: var(--erp-accent);
-  background: var(--erp-accent);
+  background: var(--erp-btn-primary-bg);
   color: var(--erp-on-accent);
 }
 

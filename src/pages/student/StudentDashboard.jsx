@@ -37,7 +37,7 @@ import './studentPlan.css';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 const TONES = ['lav', 'sky', 'mint', 'peach', 'butter', 'pink'];
-const BAR_COLORS = ['#C9C2FF', '#BAE6FD', '#BBF7D0', '#FED7AA', '#FDE68A', '#E9D5FF', '#FBCFE8', '#C7D2FE'];
+const BAR_COLORS = ['#A88B4A', '#C4AD78', '#B5B0A6', '#D9C79F', '#8F7A4C', '#F2EEE5', '#CDBB8F', '#9C9688'];
 const LEVELS = [
   { name: 'Starter', min: 0 },
   { name: 'Rising', min: 50 },
@@ -157,10 +157,10 @@ function AtomArt() {
         <ellipse cx="132" cy="120" rx="52" ry="20" transform="rotate(60 132 120)" />
         <ellipse cx="132" cy="120" rx="52" ry="20" transform="rotate(-60 132 120)" />
       </g>
-      <circle cx="132" cy="120" r="9" fill="#FF8A3D" />
+      <circle cx="132" cy="120" r="9" fill="var(--bt-brand)" />
       <circle cx="184" cy="120" r="6" fill="var(--bt-brand)" />
-      <circle cx="106" cy="75" r="6" fill="#22C55E" />
-      <circle cx="106" cy="165" r="6" fill="#0EA5E9" />
+      <circle cx="106" cy="75" r="6" fill="var(--erp-success-text)" />
+      <circle cx="106" cy="165" r="6" fill="var(--erp-info-text)" />
       <path
         d="M40 210 Q 120 40 222 190"
         fill="none"
@@ -170,10 +170,10 @@ function AtomArt() {
         strokeLinecap="round"
         opacity=".35"
       />
-      <rect x="200" y="36" width="30" height="30" rx="9" fill="#FEF9C3" transform="rotate(12 215 51)" />
+      <rect x="200" y="36" width="30" height="30" rx="9" fill="var(--erp-brand-100)" transform="rotate(12 215 51)" />
       <path
         d="M209 51h12M215 45v12"
-        stroke="#946200"
+        stroke="var(--erp-accent)"
         strokeWidth="2.6"
         strokeLinecap="round"
         transform="rotate(12 215 51)"
@@ -185,14 +185,14 @@ function AtomArt() {
 function FlameArt() {
   return (
     <svg className="bt-flame" viewBox="0 0 86 96" aria-hidden="true">
-      <ellipse cx="43" cy="90" rx="28" ry="5" fill="#C2410C" opacity=".12" />
+      <ellipse cx="43" cy="90" rx="28" ry="5" fill="#000" opacity=".12" />
       <path
         d="M43 88c19 0 32-12 32-31 0-17-12-27-17-40-4 8-9 13-15 15 1-9-3-18-8-27C22 16 12 34 12 57c0 19 12 31 31 31Z"
-        fill="#FF8A3D"
+        fill="var(--bt-brand)"
       />
       <path
         d="M43 88c10 0 17-7 17-17 0-9-6-14-9-21-3 5-6 7-10 8 0-5-2-9-5-13-6 6-10 14-10 26 0 10 7 17 17 17Z"
-        fill="#FFC74A"
+        fill="#f2c879"
       />
       <circle cx="38" cy="70" r="3" fill="#fff" opacity=".8" />
     </svg>
@@ -215,7 +215,7 @@ function Ring({ value, max, marker, children }) {
             cy="64"
             r={r}
             fill="none"
-            stroke="#22C55E"
+            stroke="var(--erp-success-text)"
             strokeWidth="14"
             strokeLinecap="round"
             strokeDasharray={`${pct * c} ${c}`}
@@ -936,7 +936,7 @@ export default function StudentDashboard() {
             </Ring>
             <div className="bt-ring-legend">
               <div>
-                <i style={{ background: '#22C55E' }} />
+                <i style={{ background: 'var(--erp-success-text)' }} />
                 Predicted <b>{predictedTotal || '—'}</b>
               </div>
               <div>
@@ -1092,7 +1092,7 @@ export default function StudentDashboard() {
                         {timeIn(b.startAt, zone)}
                         {mins > 0 ? <small>{mins} min</small> : null}
                       </span>
-                      <i className="bt-cls-bar" style={{ background: i % 2 ? '#0EA5E9' : 'var(--bt-brand)' }} />
+                      <i className="bt-cls-bar" style={{ background: i % 2 ? 'var(--erp-info-text)' : 'var(--bt-brand)' }} />
                       <span className="bt-cls-tx">
                         <b>{subjectWithLevel(b)}</b>
                         <small>Tutor {tutorRef(b.tutorUserId)}</small>

@@ -19,10 +19,6 @@ const STEPS = [
 const QUESTIONS = [
   ['Can I choose online or home tutoring?', 'Yes. Home visits depend on local tutor availability.'],
   ['How much does tutoring cost?', 'Fees depend on the tutor, subject and format. Contact us if you would like a quote.'],
-  [
-    'How are users verified?',
-    'We vet tutors for identity, teaching quality and safety. Students and guardians are also verified to support trust on both sides.',
-  ],
 ];
 
 export default function AboutPage() {
@@ -31,17 +27,20 @@ export default function AboutPage() {
       <section>
         <p className="public-eyebrow">About us</p>
         <h1>Born in Delhi. Built for the world.</h1>
+        <h2>A personal approach to finding a teacher</h2>
         <p>
-          In 2015, Simplified Learning began matching families with tutors in Delhi. We made each introduction by hand,
-          taking time to understand how each student learned.
+          Simplified Learning began in Delhi in 2015. We spoke with families, learnt what each student needed and
+          matched them with tutors by hand. Scholaris brings that same attention to an online search for one-to-one
+          lessons, at home or online.
+        </p>
+        <h2>Learning that fits your family</h2>
+        <p>
+          Our main focus is Grades 1–12, including IB, IGCSE, CBSE, ICSE and AP. Tell us the subject, curriculum, lesson
+          format and times that work for you. We use those details to look for a suitable tutor.
         </p>
         <p>
-          Scholaris brings that personal approach to an on-demand tutoring app for families around the world. Find a
-          teacher who knows your curriculum and fits your schedule, online or at home.
-        </p>
-        <p>
-          We vet every tutor for teaching quality, identity and safety. We also verify learners and guardians so both
-          sides can feel confident.
+          We are introducing early learning, IELTS, PTE and SAT preparation, college counselling, project guidance, hobby
+          classes and teaching resources in phases.
         </p>
       </section>
 

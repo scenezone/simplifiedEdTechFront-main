@@ -19,6 +19,14 @@ const links = [
   { to: '/parent/profile', label: 'Profile', icon: 'user', group: 'Account' },
 ];
 
+const primaryNav = [
+  { to: '/parent', label: 'Dashboard' },
+  { to: '/parent/children', label: 'Children' },
+  { to: '/parent/tutors', label: 'Find tutors' },
+  { to: '/parent/bookings', label: 'Bookings' },
+  { to: '/parent/payments', label: 'Payments' },
+];
+
 const phoneNav = [
   { to: '/parent', label: 'Home', end: true, icon: 'home' },
   { to: '/parent/children', label: 'Children', icon: 'users' },
@@ -29,7 +37,7 @@ const phoneNav = [
 export default function ParentLayout() {
   return (
     <ParentChildProvider>
-      <AppShell title="Parent" links={links} phoneNav={phoneNav} dense />
+      <AppShell title="Parent" links={links} primaryNav={primaryNav} phoneNav={phoneNav} dense />
     </ParentChildProvider>
   );
 }
