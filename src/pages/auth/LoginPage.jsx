@@ -282,7 +282,7 @@ export default function LoginPage() {
   const [phone, setPhone] = useState('');
   const [phoneTouched, setPhoneTouched] = useState(false);
   const [otp, setOtp] = useState(DEMO_CODE);
-  const [role, setRole] = useState('student');
+  const [role, setRole] = useState(searchParams.get('role') === 'tutor' ? 'tutor' : 'student');
   const [name, setName] = useState('');
   const [password, setPassword] = useState('');
   const [confirm, setConfirm] = useState('');
@@ -690,6 +690,12 @@ export default function LoginPage() {
                 onBlur={() => setPhoneTouched(true)}
               />
               {mode === 'signup' ? newPasswordFields : null}
+              {mode !== 'reset' ? (
+                <p className="login-terms">
+                  By asking for a code you accept the <Link to="/terms">Terms and Conditions</Link> and confirm you have read
+                  the <Link to="/privacy">Privacy Notice</Link>. Under 18? Ask your parent or legal guardian first.
+                </p>
+              ) : null}
               <ErpButton
                 type="submit"
                 size="lg"

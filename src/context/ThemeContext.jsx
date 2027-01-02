@@ -1,4 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import { useConsent } from '../utils/cookieConsent';
 import { DARK_THEME, LIGHT_THEME, buildVars } from '../themes/themeBuilders';
 
 const ThemeContext = createContext(null);
@@ -36,6 +37,7 @@ function readStoredMode() {
 export function ThemeProvider({ children }) {
   const [mode, setModeState] = useState(readStoredMode);
   const resolvedTheme = themeForMode(mode);
+  const consent = useConsent();
 
   useEffect(() => {
     const { themeId, mode: builtMode } = buildVars(resolvedTheme);
@@ -43,12 +45,14 @@ export function ThemeProvider({ children }) {
     root.setAttribute('data-theme', themeId);
     root.setAttribute('data-erp-mode', builtMode);
     root.style.colorScheme = builtMode;
+    // Remembering the mode is optional storage: kept only with permission, removed when it is refused.
     try {
-      localStorage.setItem(MODE_KEY, builtMode);
+      if (consent === 'accepted') localStorage.setItem(MODE_KEY, builtMode);
+      else if (consent === 'rejected') localStorage.removeItem(MODE_KEY);
     } catch {
       /* ignore */
     }
-  }, [resolvedTheme]);
+  }, [resolvedTheme, consent]);
 
   const setTheme = useCallback((next) => {
     const { mode: nextMode } = buildVars(next);

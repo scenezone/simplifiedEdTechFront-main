@@ -93,6 +93,7 @@
 }
 
 .pub-btn-outline {
+  background: transparent;
   color: var(--erp-accent);
 }
 

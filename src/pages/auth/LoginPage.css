@@ -374,6 +374,18 @@
   font-weight: 600;
 }
 
+.login-terms {
+  margin: 0 0 1rem;
+  font-size: var(--erp-font-sm);
+  line-height: 1.5;
+  color: var(--erp-text-secondary);
+}
+
+.login-terms a {
+  color: var(--erp-accent);
+  text-decoration: underline;
+}
+
 .login-alt {
   margin: 1rem 0 0;
   text-align: center;

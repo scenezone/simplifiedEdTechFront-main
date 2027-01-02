@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import PublicPage from './PublicPage';
 import { BUSINESS, digitsOnly } from '../../config/business';
 
@@ -41,6 +42,11 @@ export default function ContactPage() {
         <p>
           Include the booking reference, date, issue and preferred resolution. Leave out passwords, card details and
           personal documents.
+        </p>
+        <p>
+          Parents or guardians should write to us on behalf of children. Please leave out a child’s home address and
+          identity documents. Read the <Link to="/privacy">Privacy Notice</Link> and{' '}
+          <Link to="/terms">Terms and Conditions</Link>.
         </p>
       </section>
     </PublicPage>

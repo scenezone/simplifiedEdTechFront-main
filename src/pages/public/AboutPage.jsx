@@ -2,23 +2,42 @@ import { Link } from 'react-router-dom';
 import PublicPage from './PublicPage';
 
 const SERVICES = [
-  ['School tutoring', 'One-to-one lessons for Grades 1–12 across IB, IGCSE, CBSE, ICSE, AP and other curricula.'],
+  ['School tutoring', 'One-to-one lessons for Grades 1–12 across IB, IGCSE, CBSE, ICSE, AP and other curricula. Choose a subject and tell us where you need help.'],
   ['Early learning', 'Play-based activities for children under three and preschoolers, including phonics and early numeracy.'],
   ['Exam preparation', 'Practise IELTS speaking, build PTE fluency or work through SAT maths with a specialist.'],
   ['College counselling', 'Explore courses, shortlist universities and plan your applications with a counsellor.'],
   ['Projects & assignments', 'Get feedback on research, planning and writing while keeping the work your own.'],
   ['Hobbies & skills', 'Explore music, art, languages and coding with an instructor who shares your interests.'],
+  ['Learning resources', 'A marketplace where tutors can share or sell their own worksheets, study guides and practice papers.'],
 ];
 
 const STEPS = [
   ['Tell us what you need', 'Share your grade, subject, curriculum and preferred schedule.'],
-  ['Choose your format', 'Meet online or choose a home tutor.'],
+  ['Choose your format', 'Meet online or choose a home tutor. Our target is a two-minute online match.'],
   ['Confirm your lesson', 'Confirm the tutor, timing and fees before starting.'],
 ];
 
 const QUESTIONS = [
-  ['Can I choose online or home tutoring?', 'Yes. Home visits depend on local tutor availability.'],
-  ['How much does tutoring cost?', 'Fees depend on the tutor, subject and format. Contact us if you would like a quote.'],
+  [
+    'Can I choose online or home tutoring?',
+    'Yes. Choose a format when you book. Home visits depend on local tutor availability.',
+  ],
+  [
+    'Is a two-minute match guaranteed?',
+    'Two minutes is our target for online matching. Timing depends on the subject, level and available tutors.',
+  ],
+  [
+    'How does home tutoring work?',
+    'Find a tutor in your city and book a home class. The tutor checks in with a photo at your door and you confirm the visit. We are working on live arrival tracking.',
+  ],
+  [
+    'How much does tutoring cost?',
+    'Fees depend on the tutor, subject and format. You can see each tutor’s rate before you book, or contact us for a quote. Creating an account is free.',
+  ],
+  [
+    'How are users verified?',
+    'We vet tutors for identity, teaching quality and safety. Students and guardians are also verified to support trust on both sides.',
+  ],
 ];
 
 export default function AboutPage() {
@@ -32,6 +51,10 @@ export default function AboutPage() {
           Simplified Learning began in Delhi in 2015. We spoke with families, learnt what each student needed and
           matched them with tutors by hand. Scholaris brings that same attention to an online search for one-to-one
           lessons, at home or online.
+        </p>
+        <p>
+          We vet tutors for teaching quality, identity and safety. We also verify learners and guardians so both sides can
+          feel confident.
         </p>
         <h2>Learning that fits your family</h2>
         <p>
@@ -69,6 +92,14 @@ export default function AboutPage() {
             </li>
           ))}
         </ol>
+      </section>
+
+      <section>
+        <h2>Become a tutor</h2>
+        <p>
+          Tell us about your teaching experience. Tutors complete verification before working with learners.{' '}
+          <Link to="/login?mode=signup&role=tutor">Apply as a tutor</Link>
+        </p>
       </section>
 
       <section>

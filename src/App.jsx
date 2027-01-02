@@ -9,6 +9,10 @@ import LoginPage from './pages/auth/LoginPage';
 import HomePage from './pages/public/HomePage';
 import AboutPage from './pages/public/AboutPage';
 import ContactPage from './pages/public/ContactPage';
+import TermsPage from './pages/public/TermsPage';
+import PrivacyPage from './pages/public/PrivacyPage';
+import CookiesPage from './pages/public/CookiesPage';
+import CookieNotice from './components/CookieNotice';
 import ProfilePage from './pages/shared/ProfilePage';
 import NotificationsPage from './pages/shared/NotificationsPage';
 import MessagesPage from './pages/shared/MessagesPage';
@@ -85,130 +89,136 @@ function HomeRoute() {
 
 export default function App() {
   return (
-    <Routes>
-      <Route path="/login" element={<LoginPage />} />
-      <Route path="/about" element={<AboutPage />} />
-      <Route path="/contact" element={<ContactPage />} />
-      <Route path="/pad/:token" element={<ClassPadPage />} />
-      <Route path="/" element={<HomeRoute />} />
+    <>
+      <CookieNotice />
+      <Routes>
+        <Route path="/login" element={<LoginPage />} />
+        <Route path="/about" element={<AboutPage />} />
+        <Route path="/contact" element={<ContactPage />} />
+        <Route path="/terms" element={<TermsPage />} />
+        <Route path="/privacy" element={<PrivacyPage />} />
+        <Route path="/cookies" element={<CookiesPage />} />
+        <Route path="/pad/:token" element={<ClassPadPage />} />
+        <Route path="/" element={<HomeRoute />} />
 
-      <Route element={<ProtectedRoute roles={['student']} />}>
-        <Route path="/student" element={<StudentLayout />}>
-          <Route index element={<StudentDashboard />} />
-          <Route path="subjects" element={<StudentSubjects />} />
-          <Route path="tutors" element={<StudentTutors />} />
-          <Route path="tutors/:id" element={<StudentTutorDetail />} />
-          <Route path="bookings" element={<StudentBookings />} />
-          <Route path="policy" element={<StudentClassPolicy />} />
-          <Route path="resources" element={<StudentResources />} />
-          <Route path="homework" element={<StudentHomework />} />
-          <Route path="homework/:id" element={<StudentHomeworkDetailPage />} />
-          <Route path="projects" element={<StudentProjects />} />
-          <Route path="courses" element={<StudentCourses />} />
-          <Route path="progress" element={<StudentProgress />} />
-          <Route path="progress/log" element={<StudentProgressLogPage />} />
-          <Route path="payments" element={<PaymentsPage />} />
-          <Route path="wallet" element={<WalletPage />} />
-          <Route path="messages" element={<MessagesPage />} />
-          <Route path="notifications" element={<NotificationsPage />} />
-          <Route path="support" element={<SupportPage />} />
-          <Route path="profile" element={<ProfilePage />} />
-          <Route path="*" element={<NotFoundPage />} />
+        <Route element={<ProtectedRoute roles={['student']} />}>
+          <Route path="/student" element={<StudentLayout />}>
+            <Route index element={<StudentDashboard />} />
+            <Route path="subjects" element={<StudentSubjects />} />
+            <Route path="tutors" element={<StudentTutors />} />
+            <Route path="tutors/:id" element={<StudentTutorDetail />} />
+            <Route path="bookings" element={<StudentBookings />} />
+            <Route path="policy" element={<StudentClassPolicy />} />
+            <Route path="resources" element={<StudentResources />} />
+            <Route path="homework" element={<StudentHomework />} />
+            <Route path="homework/:id" element={<StudentHomeworkDetailPage />} />
+            <Route path="projects" element={<StudentProjects />} />
+            <Route path="courses" element={<StudentCourses />} />
+            <Route path="progress" element={<StudentProgress />} />
+            <Route path="progress/log" element={<StudentProgressLogPage />} />
+            <Route path="payments" element={<PaymentsPage />} />
+            <Route path="wallet" element={<WalletPage />} />
+            <Route path="messages" element={<MessagesPage />} />
+            <Route path="notifications" element={<NotificationsPage />} />
+            <Route path="support" element={<SupportPage />} />
+            <Route path="profile" element={<ProfilePage />} />
+            <Route path="*" element={<NotFoundPage />} />
+          </Route>
         </Route>
-      </Route>
 
-      <Route element={<ProtectedRoute roles={['tutor']} />}>
-        <Route path="/tutor" element={<TutorLayout />}>
-          <Route index element={<TutorDashboard />} />
-          <Route path="availability" element={<TutorAvailability />} />
-          <Route path="bookings" element={<TutorBookings />} />
-          <Route path="homework" element={<TutorHomework />} />
-          <Route path="homework/new" element={<TutorHomeworkFormPage />} />
-          <Route path="projects" element={<TutorProjects />} />
-          <Route path="projects/new" element={<TutorProjectFormPage />} />
-          <Route path="projects/:id" element={<TutorProjectDetailPage />} />
-          <Route path="projects/:id/edit" element={<TutorProjectFormPage />} />
-          <Route path="students" element={<TutorStudents />} />
-          <Route path="lesson-plans" element={<TutorLessonPlans />} />
-          <Route path="lesson-plans/new" element={<TutorLessonPlanFormPage />} />
-          <Route path="lesson-plans/:id/edit" element={<TutorLessonPlanFormPage />} />
-          <Route path="courses" element={<TutorCourses />} />
-          <Route path="courses/new" element={<TutorCourseFormPage />} />
-          <Route path="courses/:id" element={<TutorCourseDetailPage />} />
-          <Route path="courses/:id/edit" element={<TutorCourseFormPage />} />
-          <Route path="resources" element={<TutorResources />} />
-          <Route path="resources/new" element={<TutorResourceFormPage />} />
-          <Route path="resources/:id/edit" element={<TutorResourceFormPage />} />
-          <Route path="earnings" element={<TutorEarnings />} />
-          <Route path="payments" element={<PaymentsPage />} />
-          <Route path="wallet" element={<WalletPage />} />
-          <Route path="verification" element={<TutorVerification />} />
-          <Route path="messages" element={<MessagesPage />} />
-          <Route path="notifications" element={<NotificationsPage />} />
-          <Route path="support" element={<SupportPage />} />
-          <Route path="profile" element={<ProfilePage tutorFields />} />
-          <Route path="*" element={<NotFoundPage />} />
+        <Route element={<ProtectedRoute roles={['tutor']} />}>
+          <Route path="/tutor" element={<TutorLayout />}>
+            <Route index element={<TutorDashboard />} />
+            <Route path="availability" element={<TutorAvailability />} />
+            <Route path="bookings" element={<TutorBookings />} />
+            <Route path="homework" element={<TutorHomework />} />
+            <Route path="homework/new" element={<TutorHomeworkFormPage />} />
+            <Route path="projects" element={<TutorProjects />} />
+            <Route path="projects/new" element={<TutorProjectFormPage />} />
+            <Route path="projects/:id" element={<TutorProjectDetailPage />} />
+            <Route path="projects/:id/edit" element={<TutorProjectFormPage />} />
+            <Route path="students" element={<TutorStudents />} />
+            <Route path="lesson-plans" element={<TutorLessonPlans />} />
+            <Route path="lesson-plans/new" element={<TutorLessonPlanFormPage />} />
+            <Route path="lesson-plans/:id/edit" element={<TutorLessonPlanFormPage />} />
+            <Route path="courses" element={<TutorCourses />} />
+            <Route path="courses/new" element={<TutorCourseFormPage />} />
+            <Route path="courses/:id" element={<TutorCourseDetailPage />} />
+            <Route path="courses/:id/edit" element={<TutorCourseFormPage />} />
+            <Route path="resources" element={<TutorResources />} />
+            <Route path="resources/new" element={<TutorResourceFormPage />} />
+            <Route path="resources/:id/edit" element={<TutorResourceFormPage />} />
+            <Route path="earnings" element={<TutorEarnings />} />
+            <Route path="payments" element={<PaymentsPage />} />
+            <Route path="wallet" element={<WalletPage />} />
+            <Route path="verification" element={<TutorVerification />} />
+            <Route path="messages" element={<MessagesPage />} />
+            <Route path="notifications" element={<NotificationsPage />} />
+            <Route path="support" element={<SupportPage />} />
+            <Route path="profile" element={<ProfilePage tutorFields />} />
+            <Route path="*" element={<NotFoundPage />} />
+          </Route>
         </Route>
-      </Route>
 
-      <Route element={<ProtectedRoute roles={['parent']} />}>
-        <Route path="/parent" element={<ParentLayout />}>
-          <Route index element={<ParentDashboard />} />
-          <Route path="children" element={<ParentChildrenPage />} />
-          <Route path="children/link" element={<ParentLink />} />
-          <Route path="link" element={<ParentLink />} />
-          <Route path="tutors" element={<ParentTutors />} />
-          <Route path="tutors/:childId/:id" element={<ParentTutorDetail />} />
-          <Route path="bookings" element={<StudentBookings />} />
-          <Route path="policy" element={<StudentClassPolicy />} />
-          <Route path="projects" element={<StudentProjects />} />
-          <Route path="courses" element={<StudentCourses />} />
-          <Route path="resources" element={<StudentResources />} />
-          <Route path="payments" element={<PaymentsPage />} />
-          <Route path="wallet" element={<WalletPage />} />
-          <Route path="messages" element={<MessagesPage />} />
-          <Route path="notifications" element={<NotificationsPage />} />
-          <Route path="support" element={<SupportPage />} />
-          <Route path="profile" element={<ProfilePage />} />
-          <Route path="*" element={<NotFoundPage />} />
+        <Route element={<ProtectedRoute roles={['parent']} />}>
+          <Route path="/parent" element={<ParentLayout />}>
+            <Route index element={<ParentDashboard />} />
+            <Route path="children" element={<ParentChildrenPage />} />
+            <Route path="children/link" element={<ParentLink />} />
+            <Route path="link" element={<ParentLink />} />
+            <Route path="tutors" element={<ParentTutors />} />
+            <Route path="tutors/:childId/:id" element={<ParentTutorDetail />} />
+            <Route path="bookings" element={<StudentBookings />} />
+            <Route path="policy" element={<StudentClassPolicy />} />
+            <Route path="projects" element={<StudentProjects />} />
+            <Route path="courses" element={<StudentCourses />} />
+            <Route path="resources" element={<StudentResources />} />
+            <Route path="payments" element={<PaymentsPage />} />
+            <Route path="wallet" element={<WalletPage />} />
+            <Route path="messages" element={<MessagesPage />} />
+            <Route path="notifications" element={<NotificationsPage />} />
+            <Route path="support" element={<SupportPage />} />
+            <Route path="profile" element={<ProfilePage />} />
+            <Route path="*" element={<NotFoundPage />} />
+          </Route>
         </Route>
-      </Route>
 
-      <Route element={<ProtectedRoute roles={['admin']} />}>
-        <Route path="/admin" element={<AdminLayout />}>
-          <Route index element={<AdminAnalyticsPage />} />
-          <Route path="users" element={<AdminUsersPage />} />
-          <Route path="bookings" element={<AdminBookingsPage />} />
-          <Route path="settings" element={<AdminSettingsPage />} />
-          <Route path="verifications" element={<AdminVerificationsPage />} />
-          <Route path="payments" element={<AdminPaymentsPage />} />
-          <Route path="wallets" element={<AdminWalletsPage />} />
-          <Route path="catalog" element={<AdminCatalogPage />} />
-          <Route path="subjects" element={<AdminSubjectsPage />} />
-          <Route path="subjects/new" element={<AdminSubjectFormPage />} />
-          <Route path="subjects/:id/edit" element={<AdminSubjectFormPage />} />
-          <Route path="resources" element={<AdminResourcesPage />} />
-          <Route path="resources/new" element={<AdminResourceFormPage />} />
-          <Route path="resources/:id/edit" element={<AdminResourceFormPage />} />
-          <Route path="plans" element={<AdminPlansPage />} />
-          <Route path="plans/new" element={<AdminPlanFormPage />} />
-          <Route path="plans/:id/edit" element={<AdminPlanFormPage />} />
-          <Route path="announcements" element={<AdminAnnouncementsPage />} />
-          <Route path="announcements/new" element={<AdminAnnouncementFormPage />} />
-          <Route path="announcements/:id/edit" element={<AdminAnnouncementFormPage />} />
-          <Route path="campaigns" element={<AdminCampaignsPage />} />
-          <Route path="campaigns/new" element={<AdminCampaignFormPage />} />
-          <Route path="campaigns/:id/edit" element={<AdminCampaignFormPage />} />
-          <Route path="configs" element={<AdminConfigsPage />} />
-          <Route path="configs/new" element={<AdminConfigFormPage />} />
-          <Route path="configs/:key/edit" element={<AdminConfigFormPage />} />
-          <Route path="tickets" element={<AdminTicketsPage />} />
-          <Route path="profile" element={<ProfilePage />} />
-          <Route path="*" element={<NotFoundPage />} />
+        <Route element={<ProtectedRoute roles={['admin']} />}>
+          <Route path="/admin" element={<AdminLayout />}>
+            <Route index element={<AdminAnalyticsPage />} />
+            <Route path="users" element={<AdminUsersPage />} />
+            <Route path="bookings" element={<AdminBookingsPage />} />
+            <Route path="settings" element={<AdminSettingsPage />} />
+            <Route path="verifications" element={<AdminVerificationsPage />} />
+            <Route path="payments" element={<AdminPaymentsPage />} />
+            <Route path="wallets" element={<AdminWalletsPage />} />
+            <Route path="catalog" element={<AdminCatalogPage />} />
+            <Route path="subjects" element={<AdminSubjectsPage />} />
+            <Route path="subjects/new" element={<AdminSubjectFormPage />} />
+            <Route path="subjects/:id/edit" element={<AdminSubjectFormPage />} />
+            <Route path="resources" element={<AdminResourcesPage />} />
+            <Route path="resources/new" element={<AdminResourceFormPage />} />
+            <Route path="resources/:id/edit" element={<AdminResourceFormPage />} />
+            <Route path="plans" element={<AdminPlansPage />} />
+            <Route path="plans/new" element={<AdminPlanFormPage />} />
+            <Route path="plans/:id/edit" element={<AdminPlanFormPage />} />
+            <Route path="announcements" element={<AdminAnnouncementsPage />} />
+            <Route path="announcements/new" element={<AdminAnnouncementFormPage />} />
+            <Route path="announcements/:id/edit" element={<AdminAnnouncementFormPage />} />
+            <Route path="campaigns" element={<AdminCampaignsPage />} />
+            <Route path="campaigns/new" element={<AdminCampaignFormPage />} />
+            <Route path="campaigns/:id/edit" element={<AdminCampaignFormPage />} />
+            <Route path="configs" element={<AdminConfigsPage />} />
+            <Route path="configs/new" element={<AdminConfigFormPage />} />
+            <Route path="configs/:key/edit" element={<AdminConfigFormPage />} />
+            <Route path="tickets" element={<AdminTicketsPage />} />
+            <Route path="profile" element={<ProfilePage />} />
+            <Route path="*" element={<NotFoundPage />} />
+          </Route>
         </Route>
-      </Route>
 
-      <Route path="*" element={<NotFoundPage />} />
-    </Routes>
+        <Route path="*" element={<NotFoundPage />} />
+      </Routes>
+    </>
   );
 }

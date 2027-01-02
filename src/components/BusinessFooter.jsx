@@ -1,10 +1,12 @@
 import { Link } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext';
 import { BUSINESS, digitsOnly } from '../config/business';
 import './BusinessFooter.css';
 
 /** Registered business details (GST name, GSTIN, address, contact) shown at the bottom of every page. */
 export default function BusinessFooter({ className = '' }) {
   const b = BUSINESS;
+  const { user } = useAuth();
   return (
     <footer className={`biz-footer${className ? ` ${className}` : ''}`}>
       <div className="biz-footer-brand">
@@ -51,6 +53,10 @@ export default function BusinessFooter({ className = '' }) {
       <nav className="biz-footer-links" aria-label="Company">
         <Link to="/about">About us</Link>
         <Link to="/contact">Contact us</Link>
+        {user ? null : <Link to="/login?mode=signup&role=tutor">Become a tutor</Link>}
+        <Link to="/terms">Terms and Conditions</Link>
+        <Link to="/privacy">Privacy Notice</Link>
+        <Link to="/cookies">Cookie settings</Link>
       </nav>
 
       <p className="biz-footer-copy">

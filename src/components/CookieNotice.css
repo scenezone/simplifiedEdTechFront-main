@@ -1,0 +1,84 @@
+/* ── Cookie notice: a card at the bottom of the screen until the visitor answers ── */
+
+.cookie-notice {
+  position: fixed;
+  z-index: 38;
+  right: 16px;
+  bottom: 16px;
+  left: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 32px;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 16px 20px;
+  border: 1px solid var(--erp-brand-600);
+  border-radius: var(--erp-radius-lg);
+  background: var(--erp-surface);
+  color: var(--erp-text-primary);
+  box-shadow: 0 12px 40px rgb(0 0 0 / 0.35);
+}
+
+.cookie-notice > div:first-child {
+  flex: 1 1 420px;
+  min-width: 0;
+}
+
+.cookie-notice h2 {
+  margin: 0 0 4px;
+  font-size: var(--erp-font-md);
+}
+
+.cookie-notice p {
+  margin: 0;
+  font-size: var(--erp-font-sm);
+  line-height: 1.5;
+  color: var(--erp-text-secondary);
+}
+
+.cookie-notice p a {
+  color: var(--erp-accent);
+  text-decoration: underline;
+}
+
+.cookie-notice-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.cookie-notice-actions button {
+  flex: 1 1 auto;
+}
+
+/* Room to scroll the end of the page clear of the notice. */
+#root:has(.cookie-notice) {
+  padding-bottom: 150px;
+}
+
+@media (max-width: 1100px) {
+  #root:has(.cookie-notice) {
+    padding-bottom: 200px;
+  }
+}
+
+/* Signed in on a phone: sit above the bottom bar. */
+@media (max-width: 900px) {
+  body:has(.erp-bottom-nav) .cookie-notice {
+    bottom: calc(4.5rem + env(safe-area-inset-bottom));
+  }
+}
+
+@media (max-width: 767px) {
+  .cookie-notice {
+    right: 8px;
+    bottom: 8px;
+    left: 8px;
+    padding: 12px 16px;
+  }
+
+  #root:has(.cookie-notice) {
+    padding-bottom: 290px;
+  }
+}
