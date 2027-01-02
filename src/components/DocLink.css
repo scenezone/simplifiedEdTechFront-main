@@ -1,0 +1,13 @@
+/* A button that looks like the link it replaces. */
+button.doc-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+button.doc-link:disabled {
+  cursor: progress;
+}

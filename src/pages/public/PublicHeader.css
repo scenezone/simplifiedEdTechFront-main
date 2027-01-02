@@ -30,13 +30,14 @@
 }
 
 .pub-brand strong {
-  font: 700 18px/1.25 var(--erp-font-heading);
+  font: 600 24px/1.15 var(--erp-font-brand);
+  letter-spacing: 0.04em;
+  color: var(--erp-accent);
 }
 
 .pub-brand small {
-  font: 600 14px/1.25 var(--erp-font-brand);
-  letter-spacing: 0.08em;
-  color: var(--erp-accent);
+  font: 500 13px/1.3 var(--erp-font-heading);
+  color: var(--erp-text-secondary);
 }
 
 .pub-nav {
@@ -127,6 +128,6 @@
   }
 
   .pub-brand strong {
-    font-size: 16px;
+    font-size: 21px;
   }
 }

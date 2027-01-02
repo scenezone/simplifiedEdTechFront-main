@@ -12,8 +12,8 @@ export default function BusinessFooter({ className = '' }) {
       <div className="biz-footer-brand">
         <img className="biz-footer-logo" src={b.logoUrl} alt="" width="28" height="28" />
         <div>
-          <strong className="biz-footer-name">{b.legalName}</strong>
-          <span className="biz-footer-tagline">{b.brandName}</span>
+          <strong className="biz-footer-name">{b.wordmark}</strong>
+          <span className="biz-footer-tagline">{b.legalName}</span>
         </div>
       </div>
 

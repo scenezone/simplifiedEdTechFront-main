@@ -25,10 +25,9 @@
 
 .biz-footer-name {
   display: block;
-  font-size: var(--erp-font-base);
-  font-weight: 700;
-  color: var(--erp-text-primary);
-  line-height: 1.2;
+  font: 600 20px/1.2 var(--erp-font-brand);
+  letter-spacing: 0.04em;
+  color: var(--erp-accent);
 }
 
 .biz-footer-tagline {

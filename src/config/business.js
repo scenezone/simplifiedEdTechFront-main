@@ -5,6 +5,7 @@
 export const BUSINESS = {
   legalName: 'Simplified Learning', // name as on the GST registration
   brandName: 'Scholaris',
+  wordmark: 'Scholaris™', // large line of the logo; legalName is the small line under it
   logoUrl: '/scholaris-logo.png',
   gstin: '07AOKPV9680B1ZF',
   // GST-registered address. Leave empty to hide the address line.

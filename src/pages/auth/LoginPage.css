@@ -81,25 +81,27 @@
 .login-wordmark {
   display: flex;
   flex-direction: column;
-  line-height: 1.15;
-  font-weight: 600;
-  font-size: var(--erp-font-md);
-  letter-spacing: -0.01em;
-  color: #ffffff;
+  font: 600 26px/1.15 var(--erp-font-brand);
+  letter-spacing: 0.04em;
+  color: #c4ad78; /* this panel is dark in light mode too */
+}
+
+.login-wordmark .login-wordmark-tagline {
+  color: #b5b0a6;
 }
 
 .login-mobile-brand-text {
   display: flex;
   flex-direction: column;
-  line-height: 1.15;
+  font: 600 21px/1.15 var(--erp-font-brand);
+  letter-spacing: 0.04em;
+  color: var(--erp-accent);
 }
 
 .login-wordmark-tagline {
-  font-size: var(--erp-font-xs);
-  font-weight: 600;
-  font-family: var(--erp-font-brand);
-  letter-spacing: 0.08em;
-  color: var(--erp-accent);
+  font: 500 13px/1.3 var(--erp-font-heading);
+  letter-spacing: 0;
+  color: var(--erp-text-secondary);
 }
 
 .login-hero-body {

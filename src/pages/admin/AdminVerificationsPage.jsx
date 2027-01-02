@@ -19,7 +19,7 @@ import {
 import { useListFilter } from '../../hooks/useListFilter';
 import { errorMessage } from '../../utils/errors';
 import { formatDate } from '../../utils/format';
-import { mediaUrl } from '../../utils/mediaUrl';
+import DocLink from '../../components/DocLink';
 import {
   AdminCell,
   AdminListState,
@@ -414,16 +414,11 @@ export default function AdminVerificationsPage() {
                       </div>
                       {docs.map((d) => (
                         <div key={d._id} className="adm-doc-row">
-                          <a
-                            className="adm-doc-link"
-                            href={mediaUrl(d.url)}
-                            target="_blank"
-                            rel="noreferrer"
-                          >
+                          <DocLink className="adm-doc-link" url={d.url}>
                             <Icon name="file-text" size={15} />
                             <span>{docLabel(d)}</span>
                             <Icon name="external-link" size={13} />
-                          </a>
+                          </DocLink>
                           <ErpSelect
                             value={decisions[d._id]?.status || d.status}
                             aria-label={`Decision for ${docLabel(d)}`}

@@ -151,3 +151,66 @@ a.public-card:hover {
   gap: 12px;
   margin: 1.25rem 0 0.75rem;
 }
+
+/* Contact us: form beside the phone, WhatsApp and email cards */
+.contact-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.contact-ways,
+.contact-form {
+  display: grid;
+  gap: 1rem;
+}
+
+.contact-form .erp-btn-primary,
+.contact-form .erp-btn-secondary {
+  justify-self: start;
+}
+
+.contact-form .field {
+  margin: 0;
+}
+
+.public-main .contact-form .erp-field-error {
+  margin: 0.375rem 0 0;
+  font-size: var(--erp-font-sm);
+  color: var(--erp-danger-text, var(--erp-danger));
+}
+
+.public-main .contact-form h2,
+.public-main .contact-form .public-note {
+  margin: 0;
+}
+
+.contact-form-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+/* Only bots see this field. */
+.contact-form-trap {
+  position: absolute;
+  left: -9999px;
+}
+
+@media (max-width: 899px) {
+  .contact-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 559px) {
+  .contact-form-pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .contact-form .erp-btn-primary {
+    justify-self: stretch;
+  }
+}

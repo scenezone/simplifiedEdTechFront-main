@@ -482,14 +482,14 @@ export default function LoginPage() {
 
   return (
     <div className="login-page">
-      <aside className="login-hero" aria-label="About Simplified Learning">
+      <aside className="login-hero" aria-label="About Scholaris">
         <Link className="login-hero-top" to="/">
           <span className="login-logo login-logo-img" aria-hidden="true">
             <img src={BUSINESS.logoUrl} alt="" />
           </span>
           <span className="login-wordmark">
-            {BUSINESS.legalName}
-            <span className="login-wordmark-tagline">{BUSINESS.brandName}</span>
+            {BUSINESS.wordmark}
+            <span className="login-wordmark-tagline">{BUSINESS.legalName}</span>
           </span>
         </Link>
         <LoginScene3D />
@@ -517,8 +517,8 @@ export default function LoginPage() {
               <img src={BUSINESS.logoUrl} alt="" />
             </span>
             <span className="login-mobile-brand-text">
-              {BUSINESS.legalName}
-              <span className="login-wordmark-tagline">{BUSINESS.brandName}</span>
+              {BUSINESS.wordmark}
+              <span className="login-wordmark-tagline">{BUSINESS.legalName}</span>
             </span>
           </span>
           <ErpThemePicker />

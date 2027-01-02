@@ -34,6 +34,14 @@ const ACTIVE = 'active';
 const ACTIVE_STATUSES = ['open', 'in_progress'];
 const STATUS_VALUES = [ACTIVE, ...TICKET_STATUS_OPTIONS.map((o) => o.value).filter(Boolean)];
 
+/** Who wrote it: an account, or a visitor who used the public contact form. */
+const sender = (t) => ({
+  name: t.userId?.name || t.contact?.name || t.userId?.phone || '—',
+  kind: t.userId?.role ? titleCase(t.userId.role) : t.contact?.name ? 'Website visitor' : '',
+  phone: t.userId?.phone || t.contact?.phone || '',
+  email: t.contact?.email || '',
+});
+
 export default function AdminTicketsPage() {
   const [params] = useSearchParams();
   const { editId, openEdit, close } = useAdminModalQuery();
@@ -68,7 +76,7 @@ export default function AdminTicketsPage() {
 
   const list = useListFilter(
     items,
-    (t) => [t.subject, t.category, t.userId?.name, t.userId?.phone, t.status].filter(Boolean).join(' '),
+    (t) => [t.subject, t.category, sender(t).name, sender(t).phone, sender(t).email, t.status].filter(Boolean).join(' '),
     { resetKey: status }
   );
   const selected = items.find((t) => t._id === editId) || null;
@@ -102,7 +110,7 @@ export default function AdminTicketsPage() {
       };
       setItems((rows) => rows.map((t) => (t._id === merged._id ? merged : t)));
       setDraft({ status: merged.status, adminNote: merged.adminNote || '' });
-      setModalMsg('Ticket saved. The user is notified when the status changes.');
+      setModalMsg(selected.userId ? 'Ticket saved. The user is notified when the status changes.' : 'Ticket saved.');
     } catch (err) {
       setModalError(errorMessage(err));
     } finally {
@@ -112,7 +120,7 @@ export default function AdminTicketsPage() {
 
   return (
     <div className="page stack">
-      <ErpPageHeader subtitle="Questions and problems raised by students, parents and tutors. Users are notified when the status changes." />
+      <ErpPageHeader subtitle="Questions from students, parents and tutors, and messages from the website contact form. Users are notified when the status changes." />
       {error && <ErpBanner variant="danger">{error}</ErpBanner>}
 
       <AdminTableCard
@@ -187,9 +195,9 @@ export default function AdminTicketsPage() {
                     </td>
                     <td data-label="Raised by">
                       <AdminCell
-                        avatarName={t.userId?.name || t.userId?.phone || 'User'}
-                        title={t.userId?.name || t.userId?.phone || '—'}
-                        sub={t.userId?.role ? titleCase(t.userId.role) : null}
+                        avatarName={sender(t).name}
+                        title={sender(t).name}
+                        sub={sender(t).kind || null}
                       />
                     </td>
                     <td data-label="Status">
@@ -249,8 +257,8 @@ export default function AdminTicketsPage() {
             <AdminSummary
               eyebrow={selected.category ? titleCase(selected.category) : 'Ticket'}
               title={selected.subject}
-              meta={`${selected.userId?.name || selected.userId?.phone || 'User'}${
-                selected.userId?.role ? ` (${titleCase(selected.userId.role)})` : ''
+              meta={`${sender(selected).name}${
+                sender(selected).kind ? ` (${sender(selected).kind})` : ''
               } · ${formatDate(selected.createdAt)}`}
               side={<AdminStatus status={selected.status} />}
             />
@@ -260,12 +268,27 @@ export default function AdminTicketsPage() {
             <AdminSection title="Contact">
               <AdminKV
                 items={[
-                  { label: 'Name', value: selected.userId?.name || '—' },
-                  { label: 'Phone', value: selected.userId?.phone || '—' },
+                  { label: 'Name', value: sender(selected).name },
+                  {
+                    label: 'Phone',
+                    value: sender(selected).phone ? (
+                      <a href={`tel:${sender(selected).phone.replace(/[^\d+]/g, '')}`}>{sender(selected).phone}</a>
+                    ) : (
+                      '—'
+                    ),
+                  },
+                  sender(selected).email && {
+                    label: 'Email',
+                    value: <a href={`mailto:${sender(selected).email}`}>{sender(selected).email}</a>,
+                  },
                 ]}
               />
             </AdminSection>
-            <AdminSection title="Response" description="The user is notified when the status changes.">
+            <AdminSection title="Response" description={
+                selected.userId
+                  ? 'The user is notified when the status changes.'
+                  : 'This visitor has no account, so nothing is sent from here. Reply by phone or email.'
+              }>
               <div className="stack" style={{ gap: '0.875rem' }}>
                 <ErpSelect
                   label="Status"

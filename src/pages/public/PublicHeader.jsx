@@ -17,8 +17,8 @@ export default function PublicHeader({ themePicker = true }) {
       <Link className="pub-brand" to="/">
         <img src={BUSINESS.logoUrl} alt="" width="44" height="44" />
         <span>
-          <strong>{BUSINESS.legalName}</strong>
-          <small>{BUSINESS.brandName}</small>
+          <strong>{BUSINESS.wordmark}</strong>
+          <small>{BUSINESS.legalName}</small>
         </span>
       </Link>
       <nav className="pub-nav" aria-label="Main">

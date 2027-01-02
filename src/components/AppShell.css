@@ -78,10 +78,9 @@
 
 .erp-brand-block strong {
   display: block;
-  font-size: var(--erp-font-base);
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  color: var(--erp-sidebar-text-primary);
+  font: 600 19px/1.2 var(--erp-font-brand);
+  letter-spacing: 0.04em;
+  color: var(--erp-accent);
   white-space: nowrap;
 }
 
@@ -369,19 +368,16 @@
 }
 
 .erp-header-brand-text strong {
-  font-size: var(--erp-font-base);
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  color: var(--erp-text-primary);
+  font: 600 19px/1.15 var(--erp-font-brand);
+  letter-spacing: 0.04em;
+  color: var(--erp-accent);
   white-space: nowrap;
 }
 
 .erp-header-brand-text span {
-  font-family: var(--erp-font-brand);
   font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  color: var(--erp-accent);
+  font-weight: 500;
+  color: var(--erp-text-secondary);
   white-space: nowrap;
 }
 

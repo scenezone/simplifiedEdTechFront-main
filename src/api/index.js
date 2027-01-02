@@ -327,6 +327,7 @@ export const listTickets = (params = {}) => {
   ).toString();
   return apiGet(`/api/cms/tickets${q ? `?${q}` : ''}`);
 };
+export const sendContactMessage = (body) => apiPost('/api/cms/contact', body);
 export const createTicket = (body) => apiPost('/api/cms/tickets', body);
 export const updateTicket = (id, body) => apiPatch(`/api/cms/tickets/${id}`, body);
 export const listConfigs = () => apiGet('/api/cms/configs');

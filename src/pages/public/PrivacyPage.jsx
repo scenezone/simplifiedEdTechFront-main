@@ -45,8 +45,10 @@ export default function PrivacyPage() {
           <li>Bookings, messages, homework, progress, reviews and support requests are kept to run your classes.</li>
           <li>Invoices and payment status are kept for your records and ours. Tutors also add bank details for payouts.</li>
           <li>
-            Tutors’ identity documents, qualifications and references are used to review their application to teach.
+            Tutors’ identity documents, qualifications and references are used to review their application to teach. Only
+            the tutor and Scholaris administrators can open the files.
           </li>
+          <li>Messages from the contact form, with the name, phone or email you give, are used only to reply to you.</li>
         </ul>
         <p>
           Never send identity documents, payment credentials or a child’s identifying details in a message. We do not

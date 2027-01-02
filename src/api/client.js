@@ -60,6 +60,37 @@ export async function api(path, options = {}) {
   return json.data;
 }
 
+/**
+ * Opens a private file with the signed-in user's token. Only PDFs and images are shown;
+ * anything else is downloaded, so an uploaded web page can never run inside this site.
+ */
+export async function openPrivateFile(path) {
+  // Opened before the request, while the browser still counts it as the user's click.
+  const tab = window.open('', '_blank');
+  try {
+    const res = await fetch(`${API_URL}${path}`, { headers: { Authorization: `Bearer ${getToken()}` } });
+    if (!res.ok) {
+      const json = await res.json().catch(() => ({}));
+      throw new Error(json.message || `Request failed (${res.status})`);
+    }
+    const blob = await res.blob();
+    const url = URL.createObjectURL(blob);
+    if (tab && /^(application\/pdf|image\/(png|jpeg|webp|gif))$/.test(blob.type)) {
+      tab.location.href = url;
+    } else {
+      tab?.close();
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = path.split('/').pop().replace(/^[a-f0-9]{16}-/, '');
+      a.click();
+    }
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+  } catch (err) {
+    tab?.close();
+    throw err;
+  }
+}
+
 export const apiGet = (path) => api(path);
 export const apiPost = (path, body = {}) => api(path, { method: 'POST', body });
 export const apiPatch = (path, body = {}) => api(path, { method: 'PATCH', body });

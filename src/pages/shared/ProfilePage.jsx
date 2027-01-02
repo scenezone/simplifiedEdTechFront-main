@@ -30,7 +30,8 @@ import {
   Icon,
 } from '../../components/erp';
 import { errorMessage } from '../../utils/errors';
-import { mediaName, mediaUrl } from '../../utils/mediaUrl';
+import DocLink from '../../components/DocLink';
+import { isPrivateFile, mediaName, mediaUrl } from '../../utils/mediaUrl';
 import { browserTimezone, timezoneOptions } from '../tutor/tutorOptions';
 import { RowIcon } from './sharedUi';
 import './shared.css';
@@ -244,7 +245,7 @@ function MediaField({ label, kind, value, onChange, accept, imageOnly = false, r
   const [err, setErr] = useState('');
   const [inputKey, setInputKey] = useState(0);
   const url = value ? mediaUrl(value) : '';
-  const isImage = url && (IMAGE_RE.test(url) || (imageOnly && !PDF_RE.test(url)));
+  const isImage = url && !isPrivateFile(value) && (IMAGE_RE.test(url) || (imageOnly && !PDF_RE.test(url)));
   const isPdf = url && PDF_RE.test(url);
   const badLink = value && !value.startsWith('/') && !isHttpUrl(value);
 
@@ -296,9 +297,9 @@ function MediaField({ label, kind, value, onChange, accept, imageOnly = false, r
               <input key={inputKey} type="file" accept={accept} onChange={onFile} disabled={busy} />
             </label>
             {url ? (
-              <a className="sp-media-open" href={url} target="_blank" rel="noreferrer">
+              <DocLink className="sp-media-open" url={value}>
                 <Icon name="external-link" size={14} /> {isPdf ? 'Open PDF' : 'Open'}
-              </a>
+              </DocLink>
             ) : null}
             {value ? (
               <ErpButton variant="ghost" size="sm" icon="x" type="button" onClick={() => onChange('')}>

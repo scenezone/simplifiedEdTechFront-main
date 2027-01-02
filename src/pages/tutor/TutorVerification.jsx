@@ -23,7 +23,7 @@ import {
 } from '../../components/erp';
 import { errorMessage } from '../../utils/errors';
 import { formatDate } from '../../utils/format';
-import { mediaUrl } from '../../utils/mediaUrl';
+import DocLink from '../../components/DocLink';
 import { titleCase, VERIFICATION_DOC_FIELDS } from './tutorOptions';
 import './tutor.css';
 
@@ -230,10 +230,10 @@ export default function TutorVerification() {
               {docs.map((d) => (
                 <li key={d._id} className="tutor-file-row">
                   <span className="tutor-mini-main">
-                    <a className="erp-link tutor-file-link" href={mediaUrl(d.url)} target="_blank" rel="noreferrer">
+                    <DocLink className="erp-link tutor-file-link" url={d.url}>
                       <Icon name="file-text" size={14} />
                       {d.name || d.url.split('/').pop()}
-                    </a>
+                    </DocLink>
                     {d.status === 'rejected' && d.rejectReason && (
                       <span className="erp-text-danger text-erp-xs">Reason: {d.rejectReason}</span>
                     )}
