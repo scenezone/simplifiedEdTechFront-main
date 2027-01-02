@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { BUSINESS, digitsOnly } from '../config/business';
 import './BusinessFooter.css';
 
@@ -46,6 +47,11 @@ export default function BusinessFooter({ className = '' }) {
           </dd>
         </div>
       </dl>
+
+      <nav className="biz-footer-links" aria-label="Company">
+        <Link to="/about">About us</Link>
+        <Link to="/contact">Contact us</Link>
+      </nav>
 
       <p className="biz-footer-copy">
         © {new Date().getFullYear()} {b.legalName}. All rights reserved.

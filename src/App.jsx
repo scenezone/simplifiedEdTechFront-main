@@ -6,6 +6,8 @@ import TutorLayout from './layouts/TutorLayout';
 import ParentLayout from './layouts/ParentLayout';
 import AdminLayout from './layouts/AdminLayout';
 import LoginPage from './pages/auth/LoginPage';
+import AboutPage from './pages/public/AboutPage';
+import ContactPage from './pages/public/ContactPage';
 import ProfilePage from './pages/shared/ProfilePage';
 import NotificationsPage from './pages/shared/NotificationsPage';
 import MessagesPage from './pages/shared/MessagesPage';
@@ -83,6 +85,8 @@ export default function App() {
   return (
     <Routes>
       <Route path="/login" element={<LoginPage />} />
+      <Route path="/about" element={<AboutPage />} />
+      <Route path="/contact" element={<ContactPage />} />
       <Route path="/pad/:token" element={<ClassPadPage />} />
       <Route path="/" element={<HomeRedirect />} />
 
