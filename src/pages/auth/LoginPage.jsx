@@ -8,6 +8,7 @@ import { getAuthConfig } from '../../api';
 import BusinessFooter from '../../components/BusinessFooter';
 import { BUSINESS } from '../../config/business';
 import './LoginPage.css';
+import LoginScene3D from './LoginScene3D';
 
 const ROLES = [
   { id: 'student', label: 'Student' },
@@ -491,6 +492,7 @@ export default function LoginPage() {
             <span className="login-wordmark-tagline">{BUSINESS.brandName}</span>
           </span>
         </div>
+        <LoginScene3D />
         <div className="login-hero-body">
           <p className="eyebrow">IB Diploma Programme</p>
           <h1 className="login-headline">Personal IB tutoring, beautifully organised.</h1>
@@ -520,6 +522,10 @@ export default function LoginPage() {
             </span>
           </span>
           <ErpThemePicker />
+        </div>
+
+        <div className="login-scene-mobile">
+          <LoginScene3D />
         </div>
 
         <div className="login-card">

@@ -1,0 +1,235 @@
+/* ── Login page 3D scene. Every size is in em, so the font-size on .scene3d scales it all. ── */
+
+.scene3d {
+  --tilt-x: 0deg;
+  --tilt-y: 0deg;
+  --lean: 16deg; /* looking slightly down on the orbit */
+  --spin: 26s;
+  position: relative;
+  z-index: 1;
+  height: 17em;
+  font-size: 16px;
+  perspective: 56em;
+  pointer-events: none;
+  user-select: none;
+}
+
+.scene3d-stage,
+.scene3d-float,
+.scene3d-cube,
+.scene3d-orbit,
+.scene3d-slot,
+.scene3d-upright {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+}
+
+.scene3d-stage {
+  transform: rotateX(calc(var(--tilt-x) - var(--lean))) rotateY(var(--tilt-y));
+  transition: transform 0.35s ease-out;
+}
+
+.scene3d-float {
+  animation: scene3dFloat 6s ease-in-out infinite;
+}
+
+/* Cubes */
+.scene3d-cube {
+  --size: 6em;
+  animation: scene3dTurn 18s linear infinite;
+}
+
+.scene3d-face {
+  position: absolute;
+  width: var(--size);
+  height: var(--size);
+  margin: calc(var(--size) / -2);
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  color: #ffffff;
+  background: linear-gradient(135deg, var(--c1), var(--c2));
+  backface-visibility: hidden;
+  border: 1px solid rgb(224 231 255 / 0.55);
+  border-radius: 0.5em;
+  box-shadow: inset 0 0 1.5em rgb(199 210 254 / 0.28);
+}
+
+/* Solid sides in different shades, lit from above, so it reads as a real cube. */
+.scene3d-face-1, .scene3d-face-3 { --c1: #6366f1; --c2: #4338ca; }
+.scene3d-face-2, .scene3d-face-4 { --c1: #4f46e5; --c2: #312e81; }
+.scene3d-face-5 { --c1: #c7d2fe; --c2: #818cf8; }
+.scene3d-face-6 { --c1: #312e81; --c2: #1e1b4b; }
+
+.scene3d-face svg {
+  width: 2.1em;
+  height: 2.1em;
+}
+
+.scene3d-face-1 { transform: translateZ(calc(var(--size) / 2)); }
+.scene3d-face-2 { transform: rotateY(90deg) translateZ(calc(var(--size) / 2)); }
+.scene3d-face-3 { transform: rotateY(180deg) translateZ(calc(var(--size) / 2)); }
+.scene3d-face-4 { transform: rotateY(-90deg) translateZ(calc(var(--size) / 2)); }
+.scene3d-face-5 { transform: rotateX(90deg) translateZ(calc(var(--size) / 2)); }
+.scene3d-face-6 { transform: rotateX(-90deg) translateZ(calc(var(--size) / 2)); }
+
+.scene3d-cube-mini {
+  --size: 1.5em;
+  animation-duration: 11s;
+}
+
+.scene3d-cube-mini .scene3d-face {
+  border-radius: 0.2em;
+}
+
+.scene3d-cube-a { margin: -5.6em 0 0 -9em; }
+.scene3d-cube-b { margin: -4.6em 0 0 9.5em; animation-direction: reverse; }
+
+/* Floor rings */
+.scene3d-ring {
+  position: absolute;
+  width: 25em;
+  height: 25em;
+  margin: -12.5em;
+  box-sizing: border-box;
+  border: 1px solid rgb(165 180 252 / 0.45);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(99 102 241 / 0.4), transparent 62%);
+  transform: translateY(2.2em) rotateX(90deg);
+}
+
+.scene3d-ring-inner {
+  width: 15em;
+  height: 15em;
+  margin: -7.5em;
+  border-style: dashed;
+  background: none;
+}
+
+/* Subjects orbiting the cube. Each one is turned back so its text always faces the viewer. */
+.scene3d-orbit {
+  top: 2.2em;
+  animation: scene3dOrbit var(--spin) linear infinite;
+}
+
+.scene3d-slot {
+  --angle: calc(var(--i) * 60deg);
+  top: 0;
+  left: 0;
+  transform: rotateY(var(--angle)) translateZ(12.5em) rotateY(calc(var(--angle) * -1));
+}
+
+.scene3d-upright {
+  top: 0;
+  left: 0;
+  animation: scene3dUpright var(--spin) linear infinite;
+}
+
+.scene3d-chip {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  padding: 0.45em 0.9em;
+  border: 1px solid rgb(224 231 255 / 0.4);
+  border-radius: 999px;
+  background: #3730a3;
+  box-shadow: 0 0.5em 1.25em rgb(15 12 60 / 0.45);
+  color: #ffffff;
+  font-size: 0.875em;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  /* Dimmer at the back of the orbit, in step with its position. */
+  animation: scene3dDepth var(--spin) linear infinite;
+  animation-delay: calc(var(--spin) * var(--i) / -6);
+}
+
+@keyframes scene3dFloat {
+  0%, 100% { transform: translateY(-1.6em); }
+  50% { transform: translateY(-2.4em); }
+}
+
+@keyframes scene3dTurn {
+  from { transform: rotateX(-12deg) rotateY(25deg); }
+  to { transform: rotateX(-12deg) rotateY(385deg); }
+}
+
+@keyframes scene3dOrbit {
+  from { transform: rotateY(0deg); }
+  to { transform: rotateY(360deg); }
+}
+
+@keyframes scene3dUpright {
+  from { transform: rotateY(0deg) rotateX(var(--lean)); }
+  to { transform: rotateY(-360deg) rotateX(var(--lean)); }
+}
+
+@keyframes scene3dDepth {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+/* Keep the panel in view beside a longer form, and fit everything on shorter laptop screens. */
+@media (min-width: 961px) and (min-height: 561px) {
+  .login-hero {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+  }
+}
+
+@media (min-width: 961px) and (max-height: 860px) {
+  .scene3d { font-size: 11px; }
+  .login-hero { gap: 1.25rem; padding-block: 2rem; }
+}
+
+@media (min-width: 961px) and (max-height: 720px) {
+  .scene3d { font-size: 9px; }
+  .scene3d-chip { font-size: 1.15em; }
+  .login-hero { gap: 0.75rem; padding-block: 1.5rem; }
+  .login-headline { margin-bottom: 1.25rem; font-size: 38px; }
+  .login-hero .eyebrow { margin-bottom: 0.5rem; }
+  .login-points { gap: 0.5rem; }
+}
+
+@media (min-width: 961px) and (max-height: 560px) {
+  .scene3d { display: none; }
+}
+
+/* Phones and tablets: a small version in its own panel above the form. */
+.login-scene-mobile {
+  display: none;
+}
+
+@media (max-width: 960px) {
+  .login-scene-mobile {
+    display: block;
+    width: min(400px, 100%);
+    margin: 1rem auto 0;
+    overflow: hidden;
+    border-radius: var(--erp-radius-xl);
+    background: radial-gradient(120% 120% at 100% 0%, #4338ca 0%, #1e1b4b 65%);
+  }
+
+  .login-scene-mobile .scene3d {
+    font-size: 9.5px;
+  }
+
+  .login-scene-mobile .scene3d-chip {
+    font-size: 1.15em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene3d * {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .scene3d-float { transform: translateY(-2em); }
+  .scene3d-cube { transform: rotateX(-12deg) rotateY(35deg); }
+  .scene3d-upright { transform: rotateX(var(--lean)); }
+}
